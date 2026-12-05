@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IS250 P0037 Diagnostic Report</title>
+<style>
+:root {
+  --paper: #efe6d3;
+  --paper-2: #f7f0e0;
+  --paper-3: #e6dcc6;
+  --ink: #1c1a16;
+  --ink-soft: #3a352c;
+  --rule: #8a7b62;
+  --rule-soft: #c9bda3;
+  --shop: #161513;
+  --shop-2: #24211c;
+  --brass: #c4a574;
+  --brass-d: #8d6b3c;
+  --rust: #9a3b1e;
+  --ok: #2f5d3a;
+  --warn-bg: #f0e0c4;
+  --note-bg: #e8efe6;
+  --alert-bg: #f3dfd4;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at top, #2a2620 0%, var(--shop) 42%) no-repeat,
+    var(--shop);
+  background-attachment: fixed;
+}
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  box-shadow: 0 0 0 1px #000, 0 0 80px rgba(0,0,0,.55);
+}
+header.hero {
+  background: var(--shop);
+  color: var(--paper-2);
+  padding: 1.35rem 1.15rem 1.1rem;
+  border-bottom: 4px solid var(--brass);
+}
+header.hero .eyebrow {
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 .35rem;
+}
+header.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  margin: 0 0 .45rem;
+  color: #f4ecdc;
+}
+header.hero p.sub {
+  margin: 0;
+  color: #d9cdb4;
+  font-size: .95rem;
+}
+nav.toc {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--shop-2);
+  border-bottom: 1px solid #3d372d;
+  padding: .35rem .7rem;
+}
+nav.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .15rem;
+}
+nav.toc a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f0e6d2;
+  text-decoration: none;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: .7rem .7rem;
+  border-radius: 2px;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+nav.toc a:hover, nav.toc a:focus {
+  background: #3a342a;
+  color: var(--brass);
+  outline: none;
+}
+main { padding: 0 1.15rem 2.5rem; }
+section {
+  scroll-margin-top: 3.4rem;
+  padding-top: 1.35rem;
+  border-bottom: 1px solid var(--rule-soft);
+  padding-bottom: 1.5rem;
+}
+section:last-of-type { border-bottom: 0; }
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  margin: 0 0 .75rem;
+  color: var(--ink);
+  border-left: 5px solid var(--brass-d);
+  padding-left: .65rem;
+}
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+  margin: 1.25rem 0 .45rem;
+  color: var(--ink);
+}
+h4 { margin: 1rem 0 .35rem; font-size: 1rem; }
+p { margin: .55rem 0; }
+a { color: #6b3d14; }
+a:hover { color: var(--rust); }
+.meta {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: .2rem .7rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-soft);
+  padding: .85rem 1rem;
+  margin: .7rem 0 1rem;
+}
+.meta dt { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+.meta dd { margin: 0 0 .35rem; font-weight: 600; }
+@media (max-width: 620px) {
+  .meta { grid-template-columns: 1fr; }
+  .meta dt { margin-top: .35rem; }
+}
+.table-wrap { overflow-x: auto; margin: .7rem 0 1rem; -webkit-overflow-scrolling: touch; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  background: var(--paper-2);
+}
+th, td {
+  border: 1px solid var(--rule-soft);
+  padding: .5rem .55rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--shop-2);
+  color: #f4ecdc;
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+tr:nth-child(even) td { background: #f3ead8; }
+.tag {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .12rem .4rem;
+  border-radius: 2px;
+  background: var(--paper-3);
+}
+.tag.ok { background: var(--note-bg); color: var(--ok); }
+.tag.warn { background: var(--alert-bg); color: var(--rust); }
+.tag.best { background: #dce8c8; color: #1e3d16; }
+.callout {
+  border-left: 5px solid var(--brass-d);
+  background: var(--warn-bg);
+  padding: .75rem 1rem;
+  margin: .85rem 0;
+}
+.callout.note { background: var(--note-bg); border-left-color: var(--ok); }
+.callout.alert { background: var(--alert-bg); border-left-color: var(--rust); }
+.callout.next {
+  background: #2a2118;
+  color: #f4ecdc;
+  border-left-color: var(--brass);
+  border: 1px solid #5a4a32;
+  border-left-width: 6px;
+}
+.callout.next a { color: var(--brass); }
+.callout.next .next-label {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--shop);
+  background: var(--brass);
+  padding: .15rem .45rem;
+  margin: 0 0 .55rem;
+}
+.callout p:first-child { margin-top: 0; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.next ol, .callout.next ul { margin: .4rem 0 0; }
+th, td { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  nav.toc { position: static; z-index: auto; }
+  main { padding: 0 .85rem 2.5rem; }
+  table { min-width: 0; font-size: .88rem; }
+  .table-wrap { overflow-x: visible; }
+  .price { white-space: normal; }
+  table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+  table, table tbody, table tr, table td { display: block; width: 100%; }
+  table tr {
+    margin: 0 0 .75rem;
+    border: 1px solid var(--rule-soft);
+    background: var(--paper-2);
+  }
+  table tr:nth-child(even) td { background: transparent; }
+  table td {
+    border: 0;
+    border-top: 1px solid var(--rule-soft);
+    padding: .45rem .6rem;
+    position: relative;
+    min-height: 1.6em;
+  }
+  table td:first-child { border-top: 0; }
+  table td::before {
+    content: attr(data-label);
+    position: static;
+    display: block;
+    width: auto;
+    margin: 0 0 .15rem;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    line-height: 1.25;
+  }
+}
+ol.steps, ul.clean { padding-left: 1.2rem; }
+ol.steps li, ul.clean li { margin: .35rem 0; }
+.small, .src, figcaption, .fine { font-size: .86rem; color: var(--ink-soft); }
+footer {
+  background: var(--shop);
+  color: #d9cdb4;
+  padding: 1rem 1.15rem 1.4rem;
+  font-size: .82rem;
+}
+footer a { color: var(--brass); }
+.stamp {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  margin-bottom: .8rem;
+}
+.stamp svg { flex: 0 0 auto; }
+.price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kicker { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brass-d); margin: 0 0 .2rem; }
+ul.sources { padding-left: 1.15rem; }
+ul.sources li { margin: .28rem 0; font-size: .88rem; overflow-wrap: anywhere; }
+@media print {
+  nav.toc { position: static; }
+  body { background: #fff; }
+  .wrap { box-shadow: none; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+
+<style id="speed-layer">
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+section, .table-wrap {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+html.js-tabs.nav-ready main > section.is-active,
+html.js-tabs.nav-ready.view-all main > section {
+  content-visibility: visible;
+}
+html.js-tabs.nav-ready:not(.view-all) main > section:not(.is-active):not(#sources) {
+  display: none;
+}
+section { scroll-margin-top: 3.6rem; }
+nav.toc {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: .3rem .7rem;
+}
+nav.toc ul { flex-wrap: wrap; }
+nav.toc a.is-current {
+  background: #3a342a;
+  color: var(--brass, #c4a574);
+}
+#best-price-summary { margin: .85rem 0 1rem; }
+#best-price-summary ul { margin: .35rem 0 0; padding-left: 1.15rem; }
+#best-price-summary li { margin: .2rem 0; }
+@media print {
+  nav.toc { position: static; }
+  html.js-tabs main > section { display: block !important; }
+}
+@media (max-width: 414px) {
+  nav.toc { padding: .25rem .45rem; }
+  nav.toc a { padding: .35rem .5rem; font-size: .78rem; }
+  section { scroll-margin-top: 4.4rem; }
+}
+</style>
+<style id="theme">
+/* IS 250 theme: charcoal shop, deep blue (8U0/8R6-inspired, not paint-exact), warm paper. Covers parts-pricing, exterior-styling, conclusion, ask. No display on main>section. */
+:root{--shop:#0B1220;--shop-2:#121A2A;--shop-3:#1A2436;--ink:#1A1C20;--ink-soft:#3A3832;--paper:#F3E9D4;--paper-2:#F8F1E2;--paper-3:#E8DCC6;--rule:#7A7366;--rule-soft:#D4C8B0;--blue-deep:#0E1A2C;--blue:#1C4E7A;--blue-mid:#245A8C;--accent:#2A6FA3;--steel:#8FA8C4;--link:#163E6B;--link-hover:#0F2A4A;--brass:#8FA8C4;--brass-d:#1C4E7A;--ok:#1F4D32;--ok-bg:#DCE8DF;--note-bg:#DCE8DF;--rust:#8B2E16;--warn:#8A4B12;--warn-bg:#F4E4C4;--alert-bg:#F3DDD4;--best:#14355C;--best-bg:#D5E4F2;--unverified:#5C4A12;--unverified-bg:#F3E6C0;--not-loaded:#5A4030;--not-loaded-bg:#E8DFD2;--zebra:#EDE3CC;--ring:#5BA3D0;--font:ui-sans-serif,system-ui,"Segoe UI","Helvetica Neue",Arial,sans-serif;--font-display:Georgia,"Times New Roman",ui-serif,serif;--font-mono:ui-monospace,"SF Mono","Cascadia Code","Segoe UI Mono",Menlo,Consolas,monospace;--carbon:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.32) 0 1px,transparent 1px 5px),linear-gradient(180deg,#152238,#0A1220);}html{scroll-behavior:smooth;}body{margin:0;font-family:var(--font);font-size:16.5px;line-height:1.55;color:var(--paper);background:radial-gradient(ellipse at top,#1A2438 0%,var(--shop) 46%) no-repeat,var(--shop);background-attachment:scroll;}.wrap{max-width:960px;margin:0 auto;background:transparent;color:inherit;box-shadow:none;min-height:100vh;}header.hero,nav,nav.toc,footer{background-color:var(--blue-deep);background-image:var(--carbon);color:var(--paper);}header.hero{padding:1.35rem 1.15rem 1.15rem;border-bottom:3px solid var(--accent);}header.hero .eyebrow{color:var(--steel);}header.hero h1{font-family:var(--font-display);font-size:1.75rem;line-height:1.2;color:#F8F1E2;font-weight:700;}header.hero p.sub{color:#D5CBB6;font-size:.95rem;}.stamp svg [stroke]{stroke:var(--steel);}.stamp svg text{fill:#F8F1E2;}nav,nav.toc{position:sticky;top:0;z-index:2;border-bottom:1px solid #2A3A52;padding:.4rem .65rem;}nav ul,nav.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem;}nav a,nav button{display:inline-block;font-family:var(--font);color:var(--paper);background:transparent;text-decoration:none;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;padding:.45rem .65rem;border:0;border-radius:3px;cursor:pointer;line-height:1.2;}nav a:hover,nav button:hover{background:var(--shop-3);color:#F8F1E2;}nav a[aria-current],nav button[aria-current],nav a[aria-current="page"],nav button[aria-current="true"],nav a.active,nav button.active,nav .active{background:var(--blue);color:#F8F1E2;font-weight:600;}main{padding:.65rem .85rem 2.25rem;}section{scroll-margin-top:3.6rem;background:var(--paper);color:var(--ink);border:1px solid #C9BCA4;border-radius:6px;padding:1.15rem 1.05rem 1.35rem;margin:0 0 1rem;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 2px 10px rgba(8,14,24,.22);}h2{font-family:var(--font-display);font-size:1.4rem;line-height:1.25;margin:0 0 .75rem;color:var(--ink);border-left:4px solid var(--blue);padding-left:.65rem;}h3{font-family:var(--font-display);font-size:1.15rem;margin:1.2rem 0 .45rem;color:var(--ink);}h4{margin:1rem 0 .35rem;font-size:1.02rem;color:var(--ink);}.kicker{color:var(--blue);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .2rem;font-weight:650;}a{color:var(--link);text-underline-offset:2px;}a:hover{color:var(--link-hover);}.callout.next a,footer a,header.hero a{color:var(--steel);}.callout.next a:hover,footer a:hover{color:#F8F1E2;}.meta{background:var(--paper-2);border:1px solid var(--rule-soft);border-radius:4px;color:var(--ink);}.meta dt{color:var(--ink-soft);}.meta dd{color:var(--ink);}.table-wrap{overflow:auto;max-height:70vh;margin:.7rem 0 1rem;-webkit-overflow-scrolling:touch;border:1px solid var(--rule-soft);border-radius:4px;background:var(--paper-2);}table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--paper-2);color:var(--ink);}th,td{border:1px solid var(--rule-soft);padding:.5rem .55rem;text-align:left;vertical-align:top;overflow-wrap:anywhere;color:var(--ink);}th{background:var(--shop-2);color:#F8F1E2;font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;position:sticky;top:0;z-index:1;}tr:nth-child(even) td{background:var(--zebra);}tr:nth-child(odd) td{background:var(--paper-2);}tr.price-row td,.price{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";}.price{white-space:nowrap;font-weight:650;}code,samp,.pid,.pn,.part-no,.part-number,.sku,.oem{font-family:var(--font-mono);font-size:.88em;font-variant-numeric:tabular-nums;}.tag,.badge,.chip{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.14rem .42rem;border-radius:3px;background:var(--paper-3);color:var(--ink);border:0;line-height:1.3;}.tag.ok,.badge.ok,.tag.verified,.badge.verified,.verified{background:var(--ok-bg);color:var(--ok);}.tag.warn,.badge.warn,td.warn{background:var(--alert-bg);color:var(--rust);}.tag.best,.badge.best{background:var(--best-bg);color:var(--best);}.tag.unverified,.badge.unverified,.unverified{background:var(--unverified-bg);color:var(--unverified);}.tag.not-loaded,.badge.not-loaded,.not-loaded,.tag.notloaded,.badge.notloaded{background:var(--not-loaded-bg);color:var(--not-loaded);}.callout{border-left:5px solid var(--blue);background:var(--paper-2);color:var(--ink);padding:.75rem 1rem;margin:.85rem 0;border-radius:0 4px 4px 0;}.callout.note{background:var(--note-bg);border-left-color:var(--ok);}.callout.alert{background:var(--alert-bg);border-left-color:var(--rust);}.callout.next,#next-step{background:var(--blue-deep);color:var(--paper);border:1px solid #2A3A52;border-left:6px solid var(--accent);border-radius:4px;}.callout.next .next-label,#next-step .next-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0B1220;background:var(--steel);padding:.15rem .45rem;margin:0 0 .55rem;border-radius:2px;}button,.btn,#ask button{font-family:var(--font);font-size:.92rem;font-weight:600;color:#F8F1E2;background:var(--blue);border:1px solid var(--blue-mid);border-radius:4px;padding:.45rem .8rem;cursor:pointer;}button:hover,.btn:hover,#ask button:hover{background:var(--blue-mid);}#ask input,#ask textarea,#ask select,.ask input,.ask textarea,input[type="text"],input[type="search"],textarea{font-family:var(--font);font-size:1rem;color:var(--ink);background:var(--paper-2);border:1px solid var(--rule);border-radius:4px;padding:.45rem .6rem;width:100%;max-width:100%;}#ask textarea,.ask textarea{min-height:5.5rem;resize:vertical;}.chips,.chip-row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0;}.chip,#ask .chip,button.chip{color:var(--link);background:#E4EBF3;border:1px solid #B7C9DC;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:600;font-size:.82rem;}.chip:hover,#ask .chip:hover{background:#D5E4F2;color:var(--link-hover);}:focus{outline:none;}:focus-visible{outline:2px solid var(--ring);outline-offset:2px;}.small,.src,figcaption,.fine{font-size:.86rem;color:var(--ink-soft);}footer{color:#D5CBB6;padding:1rem 1.15rem 1.4rem;font-size:.82rem;border-top:3px solid var(--accent);}
+@media (max-width:767px){.table-wrap{overflow:visible;max-height:none;border:0;}.table-wrap thead,table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;}table,table tbody,table tr,table td{display:block;width:100%;}table tr{margin:0 0 .75rem;border:1px solid var(--rule-soft);background:var(--paper-2);border-radius:4px;}table tr:nth-child(even) td,table tr:nth-child(odd) td{background:transparent;}table td{display:grid;grid-template-columns:7.2rem 1fr;gap:.25rem .55rem;border:0;border-top:1px solid var(--rule-soft);padding:.45rem .65rem;position:static;}table td:first-child{border-top:0;}table td::before{content:attr(data-label);position:static;width:auto;font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-soft);}.meta{grid-template-columns:1fr;}}
+@media (min-width:390px){main{padding:.75rem 1rem 2.4rem;}}
+@media (min-width:768px){main{padding:.85rem 1.15rem 2.6rem;}header.hero h1{font-size:1.85rem;}section{padding:1.25rem 1.25rem 1.5rem;}}
+@media (min-width:1280px){.wrap{max-width:1040px;}body{font-size:17px;}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}}
+@media print{*{box-shadow:none !important;text-shadow:none !important;}body,.wrap{background:#fff !important;color:#1A1C20 !important;background-image:none !important;}header.hero,nav,nav.toc,footer{position:static !important;background:#fff !important;background-image:none !important;color:#1A1C20 !important;border-color:#bbb !important;}header.hero h1,header.hero .eyebrow,header.hero p.sub,nav a,nav button,footer,footer a{color:#1A1C20 !important;}section,section[hidden]{display:block !important;visibility:visible !important;height:auto !important;overflow:visible !important;background:#fff !important;color:#1A1C20 !important;border-color:#ccc !important;break-inside:avoid;}.table-wrap{max-height:none !important;overflow:visible !important;border:0;}table{display:table !important;}thead{display:table-header-group !important;position:static !important;clip:auto !important;clip-path:none !important;width:auto !important;height:auto !important;margin:0 !important;overflow:visible !important;}tbody{display:table-row-group !important;}tr{display:table-row !important;}th,td{display:table-cell !important;position:static !important;background:#fff !important;color:#1A1C20 !important;}th{background:#eee !important;}table td::before{content:none !important;display:none !important;}.callout.next,#next-step{background:#f4f4f4 !important;color:#1A1C20 !important;}a{color:#163E6B !important;text-decoration:underline;}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="stamp">
+    <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+      <rect x="1" y="1" width="52" height="52" fill="none" stroke="#c4a574" stroke-width="2"/>
+      <circle cx="27" cy="27" r="16" fill="none" stroke="#c4a574" stroke-width="1.5"/>
+      <path d="M27 11 v32 M11 27 h32" stroke="#c4a574" stroke-width="1"/>
+      <text x="27" y="30.5" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#f4ecdc">IS</text>
+    </svg>
+    <div>
+      <p class="eyebrow">Shop diagnostic report · 4GR-FSE</p>
+      <h1>IS250 P0037 Diagnostic Report</h1>
+      <p class="sub">2007 Lexus IS 250 AWD · DTC P0037 (HO2S heater control circuit low, Bank 1 Sensor 2). Prices and sources current as of December 4, 2026, Pacific Time. This is a technical briefing, not a repair order or a promise that any one part will fix the car.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Report sections">
+  <ul>
+    <li><a href="#diagnostics">Diagnostics</a></li>
+    <li><a href="#parts-pricing">Parts & Pricing</a></li>
+    <li><a href="#front-clip">Front Clip</a></li>
+    <li><a href="#exterior-styling">Exterior</a></li>
+    <li><a href="#interior">Interior</a></li>
+    <li><a href="#stereo">Stereo</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#ask">Ask</a></li>
+    <li><a href="#all">All</a></li>
+  </ul>
+</nav>
+
+<main>
+<section id="diagnostics">
+  <p class="kicker">Section 1</p>
+  <h2>Diagnostics</h2>
+
+  <div class="callout next" id="next-step">
+    <p class="next-label">Next step</p>
+    <p><strong>Confirm the shared downstream heater B+ feed — in the car and on the bench — before buying sensors or a relay.</strong> P0037 came back immediately after a successful erase on December 4, 2026, which fits a hard open, a hard short, or missing B+. Both rear heaters are fed from the <strong>EFI MAIN contacts inside the integration relay</strong> (Lexus 82641-30250, a relay plate in engine-room J/B and R/B No. 2, left side of the bay), then the <strong>10 A EFI NO.2 fuse</strong>, to pin 2 (+B) of each rear sensor. System voltage is already 13.71 V, so this is not a charging-system problem.</p>
+    <p>Do these checks together with a multimeter (already on hand):</p>
+    <ol class="steps">
+      <li><strong>Fuse:</strong> Check the EFI NO.2 10 A fuse in engine-compartment box No. 2, power off, with the meter across the blades. Also glance at EFI 25 A. A fuse that looks intact can still be cracked open.</li>
+      <li><strong>Heater resistance at each rear sensor:</strong> Unplug B1S2 (J68, passenger) and B2S2 (Q4 on this AWD car, driver). At about 20°C (68°F), pin 1 (HT) to pin 2 (+B) should be <strong>11 to 16 Ω</strong> on each sensor. Pin 1 to pin 4 (E2) should be 10 kΩ or higher. An open or shorted heater condemns that sensor.</li>
+      <li><strong>Key-on B+ at each rear heater pin:</strong> With the sensor unplugged and the engine switch ON (IG), measure the vehicle-harness pin 2 (+B) to a known good ground. You want battery voltage (typically 9–14 V). Missing at <em>both</em> banks points at the shared feed (fuse, integration-relay contacts, or the +B splice). Present at one bank only points at that bank’s wire or connector.</li>
+      <li><strong>Bench-test the integration relay (the main next physical step):</strong> Pull 82641-30250 from the engine-bay box. Factory EFI MAIN check: terminals <strong>2A-8 to 2A-5</strong> should be <strong>10 kΩ or higher at rest</strong>, and <strong>below 1 Ω when you apply battery voltage to 2A-7 and 2A-6</strong> (coil on, contacts closed). If the contacts stay open, replace the relay plate. This is a module, not a cube relay — match the part number on the unit. That contact set is the shared B+ feed for both rear heater circuits; you are not looking for two separate little relays inside the box.</li>
+    </ol>
+    <p>If both heaters measure 11–16 Ω and key-on B+ is missing at both connectors, the fuse or the integration relay is the prime suspect. If only P0037 is stored and Bank 1’s heater or B+ is the odd one out, replace or repair Bank 1 rather than the shared feed. Full pinned steps are later in this section.</p>
+  </div>
+
+  <h3>Vehicle identification</h3>
+  <dl class="meta">
+    <dt>Vehicle</dt><dd>2007 Lexus IS 250 AWD, 4GR-FSE 2.5L V6 direct injection</dd>
+    <dt>Platform</dt><dd>XE20 (2nd-gen IS). The AWD IS 250 chassis code is GSE25; GSE20 is the RWD IS 250. The car is an AWD, so GSE25 is the more precise code if a parts catalog asks.</dd>
+    <dt>Scan tool</dt><dd>Innova 1403B live data, plus DTC P0037. On December 4, 2026 (Pacific Time) the code was erased with the Innova ERASE button; the tool reported success, then P0037 returned immediately on rescan.</dd>
+    <dt>MIL distance</dt><dd>1,502 miles (code has been present for a while)</dd>
+    <dt>Working theory</dt><dd>Both downstream O2 heaters looking dead at once points to a shared power feed (integration relay / EFI path) rather than two sensors failing together. Front A/F sensors and cats look healthy. The tests below are meant to confirm that before buying parts.</dd>
+  </dl>
+
+  <h3>DTC definition</h3>
+  <p><strong>P0037 — HO2S Heater Control Circuit Low, Bank 1 Sensor 2.</strong> Bank 1 is the bank that includes cylinder no. 1, which on this engine is the right (passenger) bank, looking forward from the driver’s seat. Sensor 2 is the downstream (post-catalyst) heated oxygen sensor.</p>
+  <p>The factory trouble-area list for P0037 / P0057 is: an open in the HO2 sensor heater circuit, the HO2 sensor heater itself, the integration relay, or the ECM. Detection logic is heater current less than 0.3 A (one-trip). P0038 / P0058 are the “circuit high” twins (heater current more than 2 A). P0141 / P0161 are related heater-performance codes.</p>
+  <p>The heater circuit is straightforward: battery power (B+) comes through the <strong>EFI MAIN function inside the integration relay</strong>, then the <strong>EFI NO.2 fuse</strong>, to pin 2 (+B) of both downstream sensors. The ECM pulse-width-modulates the ground side (HT1B for Bank 1, HT2B for Bank 2). A failure on the shared B+ feed can take out both heaters; a failure on one sensor or one HT wire usually sets only that bank’s code.</p>
+  <div class="callout note">
+    <p><strong>P0037 is Bank 1 only.</strong> A dead Bank 2 heater would normally also set <strong>P0057</strong>. Confirm whether P0057 (or P0141 / P0161) is stored or pending. If only P0037 is present, a single-bank heater, connector, or HT1B wire is still on the table, even if both downstream voltage PIDs look flat on the Innova.</p>
+  </div>
+
+  <h3>Live-data findings</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>PID / item</th><th>Value observed</th><th>Interpretation</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="PID / item">DTC</td>
+          <td data-label="Value observed">P0037</td>
+          <td data-label="Interpretation">B1S2 heater current reported low (< 0.3 A). Does not, by itself, prove a failed sensor or a failed relay. After the December 4, 2026 erase test, it is a live hard fault, not just a memory bit.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">Erase test (Dec 4, 2026, PT)</td>
+          <td data-label="Value observed">P0037 erased with the Innova 1403B ERASE button; erase reported success; code returned immediately on rescan</td>
+          <td data-label="Interpretation">That confirms a live (hard) fault, not a stale stored code. HO2S heater-circuit monitors run within seconds of key-on / startup, so an immediate return fits a hard open or short in the heater circuit, or missing B+ to the heater. It does not yet say whether the open is the sensor, the fuse, the integration relay, a wire, or the ECM.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">B1S2 / B2S2 voltage</td>
+          <td data-label="Value observed">0.000 V (both)</td>
+          <td data-label="Interpretation" class="warn">A heater-circuit fault alone does not usually pin a downstream signal at exactly 0.000 V once the exhaust is hot. Both cats were reported at about 880°F, which is plenty of heat for a zirconia sensor to make voltage even if its heater is off. Treat 0.000 V on <em>both</em> banks as a flag to confirm the Innova actually supports these PIDs on this car, and to check signal/ground at the connectors, not as proof both sensors are dead.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">STFT (reported on downstream)</td>
+          <td data-label="Value observed">99.2%</td>
+          <td data-label="Interpretation">This is very likely the scan tool’s placeholder for “not used,” not a maxed-out fuel correction. SAE fuel-trim is (A − 128) × 100 / 128. When a module replies with 0xFF (255), that formula equals 99.2%. Downstream sensors are not used for short-term trim on this platform; upstream A/F sensors are. See the notes below.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">B1S1 / B2S1 A/F voltage</td>
+          <td data-label="Value observed">3.2–3.4 V, fluctuating; lambda near 1.0</td>
+          <td data-label="Interpretation"><span class="tag ok">Healthy</span> Typical wideband A/F sensor voltage around stoichiometric. Supports the idea that the front sensors and the fuel-control loop are doing their job.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">Fuel system status</td>
+          <td data-label="Value observed">Both banks closed loop</td>
+          <td data-label="Interpretation"><span class="tag ok">Healthy</span> ECM is using upstream A/F feedback. A complete EFI MAIN failure that killed all injection power would be hard to reconcile with this.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">Catalyst temperature</td>
+          <td data-label="Value observed">~880°F both banks</td>
+          <td data-label="Interpretation"><span class="tag ok">Lit off</span> Consistent with healthy cats at operating temperature. Not a catalyst diagnosis by itself, but it does not look like cold or missing converters.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">ECU / system voltage</td>
+          <td data-label="Value observed">13.71 V</td>
+          <td data-label="Interpretation"><span class="tag ok">Charging is fine</span> This rules out the charging system as the cause. The heater fault is downstream of a healthy 13.7 V supply.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">LTFT B1 / B2</td>
+          <td data-label="Value observed">−10.9% / +5.5%</td>
+          <td data-label="Interpretation">Worth noting as a separate item. Bank 1 is pulling fuel; Bank 2 is adding a little. The spread is about 16 points. It is not explained by a downstream heater code, and it is not a diagnosis by itself. Recheck after the heater issue is sorted.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">Fuel pressure</td>
+          <td data-label="Value observed">595–615 kPa, fluctuating</td>
+          <td data-label="Interpretation">The 4GR-FSE has two very different specs: low-side idle pressure is 96–588 kPa (28–85 psi); high-side rail pressure is 3.5–4.5 MPa (508–653 psi). 595–615 kPa sits just above the published low-side idle ceiling, and far below the high-side range. Which PID the Innova is showing was not confirmed here, so do not treat this as a fuel-pump failure.</td>
+        </tr>
+        <tr>
+          <td data-label="PID / item">MIL distance</td>
+          <td data-label="Value observed">1,502 miles</td>
+          <td data-label="Interpretation">The lamp had already been on for a long stretch (1,502 miles) before the December 4, 2026 erase. The immediate return after that erase fits a standing hard fault, not a one-trip glitch.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Things to double-check</h3>
+  <div class="callout alert">
+    <p>The shared-feed idea is reasonable, and the factory wiring backs it: both downstream heaters share B+ from EFI MAIN (inside the integration relay) and the EFI NO.2 fuse. The next tests are how to confirm that before buying two sensors or a $200 relay module.</p>
+    <ul class="clean">
+      <li><strong>Ask whether P0057 is also present.</strong> A truly dead shared B+ feed should usually set both P0037 and P0057. P0037 alone leans toward the Bank 1 heater, the Bank 1 connector, or the HT1B control wire.</li>
+      <li><strong>0.000 V on both downstream signals is a separate puzzle from the heater code.</strong> With the cats at ~880°F, an unheated sensor should still make some voltage. Two exact zeros can also mean the Innova is not actually reading those PIDs, or that there is a signal/ground issue. Confirm with a meter at the connector, or with a scan tool that is known to support post-cat voltage on this car.</li>
+      <li><strong>STFT 99.2% is not “maxed correction, no feedback.”</strong> On many scan tools, including in well-documented Toyota cases, downstream STFT PIDs sit at 99.2% all the time because the ECU does not use them. Upstream closed-loop operation and 3.2–3.4 V A/F readings already show that fuel feedback is active.</li>
+      <li><strong>The LTFT split (B1 −10.9% / B2 +5.5%)</strong> is real data and is worth a look later. It is not the P0037 smoking gun.</li>
+    </ul>
+  </div>
+
+  <h3>How the heater circuit is actually powered</h3>
+  <p>This is not a little cube relay sitting in a spare slot. The factory P0037 procedure tells you to inspect the <strong>integration relay (EFI MAIN relay)</strong> after removing it from <strong>engine room J/B and R/B No. 2</strong> (the left-side under-hood fuse/relay box on a US-market car). Catalogs call the part <strong>Relay, Integration No. 1</strong>, Lexus/Toyota <strong>82641-30250</strong>. It is a multi-function relay plate / module (about 1.5 lb), not a standard 4-pin plug-in. Fitment includes 2006–2015 IS 250 / IS 350, including the AWD code GSE25L-AETLHA.</p>
+  <p>The cheaper first check is the <strong>EFI NO.2 fuse, 10 A</strong>, in that same engine-compartment box No. 2. Factory harness checks for P0037 measure continuity from each downstream sensor’s +B pin to EFI NO.2. Owner-manual style fuse lists also show a separate <strong>A/F 15 A</strong> fuse for the upstream air-fuel sensor heaters (those look healthy here) and an <strong>EFI 25 A</strong> fuse on the broader EFI supply. If the engine is running in closed loop with good A/F sensors, a totally dead EFI MAIN is less likely — but a blown EFI NO.2 fuse can still kill both downstream heater B+ feeds.</p>
+  <p>AWD note: the factory procedure uses connector <strong>J68</strong> for B1S2, <strong>J40</strong> for B2S2 on 2WD, and <strong>Q4</strong> for B2S2 on 4WD/AWD.</p>
+
+  <h3>TSB search</h3>
+  <p>No public technical service bulletin specifically for P0037, P0057, or HO2S heaters on the 2006–2008 IS 250 / 4GR-FSE was found. The NHTSA-derived 2007 IS 250 bulletin list republished by OBD-Codes (current as of May 2020 in that listing) had no oxygen-sensor-heater matches, and live searches of NHTSA manufacturer communications did not turn one up either. A dealer TIS search could still find something that is not public. Related but different: L-SB-0068-11 covers misfires and oil consumption on 2006–2010 IS 250s, not heater circuits.</p>
+
+  <h3>Step-by-step: confirm the fault before buying parts</h3>
+  <p>You already have a multimeter. Do these in order. They are the factory inspection path, written in workshop language, plus a simple B+ check at the sensor connector.</p>
+  <ol class="steps">
+    <li><strong>Pull DTCs again, including pending.</strong> Write down every code, especially P0057, P0038, P0058, P0141, and P0161.</li>
+    <li><strong>Check the EFI NO.2 10 A fuse</strong> in engine-compartment fuse box No. 2 (left side of the bay). Also glance at EFI 25 A and A/F 15 A. A visually intact fuse can still be cracked — confirm with the meter, power off, across the blades.</li>
+    <li><strong>Heater resistance at the sensor connector, engine cold or at least at a known temperature close to 20°C / 68°F.</strong> Disconnect B1S2 (J68) and, if you are checking both, B2S2 (Q4 on AWD). Factory spec, both banks: pin 1 (HT1B or HT2B) to pin 2 (+B) should be <strong>11 to 16 Ω at 20°C (68°F)</strong>. Pin 1 to pin 4 (E2) should be <strong>10 kΩ or higher</strong> (no short from heater to the sensor ground). Open, shorted, or far out of range means that sensor’s heater is bad. A good 11–16 Ω heater with P0037 still present points back at power, ground-side control, or the ECM.</li>
+    <li><strong>Key-on B+ at the harness side of the connector.</strong> With the sensor unplugged and the engine switch ON (IG), you want battery voltage (roughly 9–14 V, typically near charging/system voltage) on the +B terminal (pin 2) of the vehicle harness, to a known good ground. If +B is missing at <em>both</em> B1S2 and B2S2, the shared feed (fuse, integration relay EFI MAIN contacts, or the +B splice/harness) is the prime suspect. If +B is present at Bank 2 but missing at Bank 1, the problem is Bank 1 specific.</li>
+    <li><strong>Bench-test the EFI MAIN function in the integration relay (82641-30250).</strong> Remove the integration relay from engine room J/B and R/B No. 2. Factory check: terminals <strong>2A-8 to 2A-5</strong> should be <strong>10 kΩ or higher</strong> at rest, and <strong>below 1 Ω when battery voltage is applied to 2A-7 and 2A-6</strong> (coil energized, contacts closed). If the contacts stay open, replace the integration relay. This is a module, so match the part number on the unit before ordering, and handle the connectors carefully. Reinstall only after the fuse and heater checks, so you are not swapping a $200 plate for a 10 A fuse.</li>
+    <li>If heaters, fuse, B+, and the relay all check out, the factory path continues to ECM HT1B / HT2B voltage (9–14 V, key on, at the ECM) and the harness between the sensor and the ECM. That is the point to stop guessing and follow the remaining official steps, or have a shop with TIS do them. ECM replacement is last, not first.</li>
+  </ol>
+
+  <h3>Step-by-step: downstream O2 sensor replacement notes</h3>
+  <p>Only replace a sensor after the resistance check says it is bad, or after you have confirmed B+ and still have an open heater. If you do replace them, ClubLexus and a 1A Auto how-to agree that <strong>B1S2 is the right / passenger-side sensor after the catalytic converter</strong>. The electrical connector is inside the cabin, under the carpet, roughly under the footwell — not hanging in the engine bay.</p>
+  <ol class="steps">
+    <li><strong>Connector access.</strong> On the passenger side (B1S2), most people can reach the plug by pulling the door sill and lifting the carpet back toward the console; the passenger side is the easier of the two. On the driver side (B2S2, AWD uses the longer harness), the same idea applies, but the dead pedal and seat often get in the way. Some owners finish the job with only the carpet lifted; others remove the seat. A 2007 IS 250 AWD write-up is here: <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/697758-help-bank-2-sensor-1-and-bank-2-sensor-2-a.html">ClubLexus B2S1 / B2S2 (AWD)</a>. Passenger / B1S2 discussion: <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/931755-replacing-bank-1-sensor-2-02-sensor.html">ClubLexus, replacing Bank 1 Sensor 2</a>. Disconnect the battery if you are going to be around seat wiring, and wait out the airbag system if you unbolt a seat.</li>
+    <li><strong>Penetrating oil first.</strong> Soak the sensor boss with PB Blaster or equivalent. Give it time. These threads seize.</li>
+    <li><strong>Warm the exhaust, then shut the engine off.</strong> A slightly warm boss breaks free more easily than a stone-cold one, but the pipe will be hot enough to burn you. Wear gloves and do not work under a running car.</li>
+    <li><strong>Use an oxygen-sensor socket</strong> so you are not twisting the pigtail. Feed the new pigtail the same way the old one came out, and do not spin the wire into a knot. Factory install language: after tightening, confirm the wires are not twisted; if they are, reinstall.</li>
+    <li><strong>Anti-seize, nickel only, threads only.</strong> Use a nickel (copper-free) anti-seize on the threads. Keep it off the sensor tip, the slots, and the protector. Some new Denso/NTK units already have a thread compound — check the instructions in the box and do not double-slather it.</li>
+    <li><strong>Torque, if you have a wrench that fits the socket:</strong> <strong>44 N·m (33 ft-lbf)</strong>, from the 2007 IS 250 exhaust-pipe procedure (SST 09224-00010). That figure was published on the RWD manual page; the sensor thread is the same family, but confirm if a lift book for the AWD car says otherwise. Then reseat the grommet where the wire passes into the cabin and reconnect the plug until it clicks.</li>
+    <li><strong>Clear codes</strong> and do a proper drive cycle so the O2 and catalyst monitors can run. If P0037 returns immediately, the heater circuit (power, ground, or a new-but-wrong sensor) is still open — do not keep throwing sensors at it.</li>
+  </ol>
+
+  <p class="fine">The diagnostic wrap-up is in the <a href="#conclusion">Conclusion</a> section. The Next step callout at the top of this section is still the first shop-floor work.</p>
+</section>
+
+<section id="parts-pricing">
+  <p class="kicker">Section 2</p>
+  <h2>Parts & Pricing</h2>
+<div id="best-price-summary" class="callout note" data-frontend="inject">
+  <p><strong>Best loaded prices</strong> <span class="fine">as of 2026-12-04</span></p>
+  <ul>
+    <li><strong>NTK 24840 / Denso 234-4521 / OEM 89465-30730</strong>: $73.99 — RockAuto / LexusPartsNow</li>
+    <li><strong>NTK 24842 / Denso 234-4518 / OEM 89465-53230</strong>: $70.79 — RockAuto / LexusPartsNow</li>
+    <li><strong>82641-30250</strong>: $202.51 — LexusPartsNow / Coollex</li>
+    <li><strong>Octane F-Sport style PP bumper 273279</strong>: $776.98 — Octane Motorsports</li>
+    <li><strong>Eterna ISF-look bumper ER-BP276-F-1</strong>: $689.99 — Eterna Motorworks</li>
+    <li><strong>FL0607LXIS-TS</strong>: $440.00 — Seibon official</li>
+    <li><strong>RS0607LXIS-OE</strong>: $369.60 — Import Parts Pro</li>
+    <li><strong>HD0607LXIS-OE</strong>: $1300.00 — Seibon official</li>
+    <li><strong>EXD-118815</strong>: $552.50 — Octane Motorsports</li>
+    <li><strong>108672</strong>: $169.30 — Extreme Dimensions</li>
+    <li><strong>107774</strong>: $373.27 — Extreme Dimensions</li>
+    <li><strong>115277</strong>: $277.40 — Extreme Dimensions</li>
+    <li><strong>IKN-BLF-LXIS06F</strong>: $123.53 — Octane Motorsports</li>
+    <li><strong>IKN-CB-A013190</strong>: $271.31 — Octane Motorsports</li>
+    <li><strong>06LXIS34DTNR-099</strong>: $1074.00 — VIS Racing</li>
+    <li><strong>Metra 99-8163</strong>: $464.95 — AVLeaderz</li>
+    <li><strong>TYTO-01</strong>: $129.95 — Freeman</li>
+    <li><strong>AX-AB-LX2</strong>: $18.00 — Audio Jam</li>
+  </ul>
+</div>
+
+  <p>Prices below were loaded from live pages on December 4, 2026, Pacific Time, and key part pages were re-checked the same day, unless a row says otherwise. RockAuto prices came through on the part-number pages (USD). eBay and Car-Part.com blocked or challenged this session (HTTP 403 / bot check), so those prices are marked <em>not loaded — check the link</em> rather than guessed. ToyotaPartsDeal URLs tried for these part numbers returned 404 and are omitted. Used oxygen sensors are listed only where a market exists; they are a poor bet on a heater-circuit complaint.</p>
+  <p>Bank and side assignments check out for the AWD car, with no part-number mismatch against Tyler’s list. On the 4GR, Bank 1 is the right (passenger) bank. For AWD: B1S2 / RH uses the shorter pigtail; B2S2 / LH uses the long one.</p>
+
+  <h3>Downstream O2 sensors (AWD-specific)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Position</th>
+          <th>OEM Lexus</th>
+          <th>Denso</th>
+          <th>NTK</th>
+          <th>New prices (Dec 4, 2026 PT)</th>
+          <th>Used / salvage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="price-row" data-part="NTK 24840 / Denso 234-4521 / OEM 89465-30730" data-source="RockAuto / LexusPartsNow" data-price="73.99" data-date="2026-12-04">
+          <td data-label="Position">B1S2, RH after cat (Bank 1, passenger)</td>
+          <td data-label="OEM Lexus"><a href="https://www.lexuspartsnow.com/parts/lexus-sensor-oxygen~89465-30730.html">89465-30730</a></td>
+          <td data-label="Denso"><a href="https://www.rockauto.com/en/parts/denso,2344521,oxygen+(o2)+sensor,5132">234-4521</a> (harness about 21.7 in)</td>
+          <td data-label="NTK"><a href="https://www.rockauto.com/en/parts/ntk,24840,oxygen+(o2)+sensor,5132">24840</a> (NGK lists 21.5 in / 546 mm; cross-listed to 89465-30730)</td>
+          <td data-label="New prices (Dec 4, 2026 PT)">
+            <span class="tag best">Best loaded: NTK 24840 at RockAuto $73.99</span><br>
+            Denso 234-4521 at RockAuto <span class="price">$77.79</span><br>
+            Denso at SparkPlugs.com <span class="price">$88.53</span> (was $110.66)<br>
+            Denso at Sixity Auto <span class="price">$87.89</span> (listed, out of stock on re-check)<br>
+            NTK 24840 at NGK.com / SparkPlugs <span class="price">$89.34</span> (list $117.42)<br>
+            OEM 89465-30730 at LexusPartsNow <span class="price">$136.63</span> (MSRP $186.28)<br>
+            parts.lexus.com showed MSRP <span class="price">$186.28</span> only (dealer-set street price not shown)
+          </td>
+          <td data-label="Used / salvage">eBay search: price not loaded; check <a href="https://www.ebay.com/sch/i.html?_nkw=Denso+234-4521">eBay for Denso 234-4521</a>. Car-Part.com: price not loaded; check <a href="https://www.car-part.com/">Car-Part.com</a>. Used O2 sensors are generally not recommended for a heater fault.</td>
+        </tr>
+        <tr class="price-row" data-part="NTK 24842 / Denso 234-4518 / OEM 89465-53230" data-source="RockAuto / LexusPartsNow" data-price="70.79" data-date="2026-12-04">
+          <td data-label="Position">B2S2, LH after cat (Bank 2, driver, AWD long harness)</td>
+          <td data-label="OEM Lexus"><a href="https://www.lexuspartsnow.com/parts/lexus-sensor-oxygen~89465-53230.html">89465-53230</a> (catalogs list driver side)</td>
+          <td data-label="Denso"><a href="https://www.rockauto.com/en/parts/denso,2344518,oxygen+(o2)+sensor,5132">234-4518</a> (harness about 43.3 in)</td>
+          <td data-label="NTK"><a href="https://www.rockauto.com/en/parts/ntk,24842,oxygen+(o2)+sensor,5132">24842</a> (NGK lists 43 in / 1092 mm; cross-listed to 89465-53230)</td>
+          <td data-label="New prices (Dec 4, 2026 PT)">
+            <span class="tag best">Best loaded: NTK 24842 at RockAuto $70.79</span><br>
+            Denso 234-4518 at RockAuto <span class="price">$77.79</span><br>
+            NTK 24842 at NGK.com / SparkPlugs <span class="price">$85.61</span> (list $111.88)<br>
+            OEM 89465-53230 at LexusPartsNow <span class="price">$164.69</span> (MSRP $224.54)
+          </td>
+          <td data-label="Used / salvage">eBay search: price not loaded; check <a href="https://www.ebay.com/sch/i.html?_nkw=Denso+234-4518">eBay for Denso 234-4518</a>. Car-Part.com: price not loaded; check the link above. Do not use a short 234-4521 / 89465-30730 on the AWD left side — RWD cars can use the short sensor on both banks; AWD left needs the long one.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">Tyler’s original ballpark (~$76 Denso at RockAuto for B1S2, ~$70 for B2S2) is close. On the live RockAuto pages today both Densos were $77.79; the NTK equivalents were a few dollars cheaper. AutoZone’s site blocked this session (HTTP 403), so AutoZone prices are not listed.</p>
+
+  <h3>Integration relay, fuse, and shop supplies</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Part / spec</th><th>New</th><th>Used / salvage</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr class="price-row" data-part="82641-30250" data-source="LexusPartsNow / Coollex" data-price="202.51" data-date="2026-12-04">
+          <td data-label="Item">Integration relay (EFI MAIN is inside this module)</td>
+          <td data-label="Part / spec">Lexus <a href="https://www.lexuspartsnow.com/parts/lexus-relay-integration~82641-30250.html">82641-30250</a> — Relay, Integration No. 1. Also listed at <a href="https://parts.lexus.com/products/product/integration-relay-8264130250">parts.lexus.com</a>.</td>
+          <td data-label="New">
+            <span class="tag best">Best loaded new: LexusPartsNow $202.51</span> (MSRP $276.10)<br>
+            parts.lexus.com showed MSRP <span class="price">$276.10</span> only
+          </td>
+          <td data-label="Used / salvage">
+            <span class="tag best">Best loaded used: Coollex $49.50</span> — <a href="https://www.coollex.com/products/06-13-lexus-is250-integration-relay-82641-30250-oem-used">06–13 IS 250 used 82641-30250</a> (listed as under-hood, left, #2).<br>
+            eBay search: price not loaded; check <a href="https://www.ebay.com/sch/i.html?_nkw=82641-30250+Lexus+integration+relay">eBay for 82641-30250</a>.<br>
+            Car-Part.com: price not loaded; check <a href="https://www.car-part.com/">Car-Part.com</a>.
+          </td>
+          <td data-label="Notes">This is a relay plate / module, not a cube relay. Confirm the number on the unit in the car. Test it before replacing it. The $0 first check is the 10 A EFI NO.2 fuse in the same box.</td>
+        </tr>
+        <tr class="price-row" data-part="EFI NO.2 10A" data-source="parts store" data-price="" data-date="2026-12-04">
+          <td data-label="Item">EFI NO.2 fuse</td>
+          <td data-label="Part / spec">10 A mini fuse, engine-compartment box No. 2</td>
+          <td data-label="New">A few dollars at any parts store; no unique Lexus number verified here.</td>
+          <td data-label="Used / salvage">—</td>
+          <td data-label="Notes">Cheapest and first electrical check.</td>
+        </tr>
+        <tr class="price-row" data-part="multimeter" data-source="already owned" data-price="" data-date="2026-12-04">
+          <td data-label="Item">Multimeter</td>
+          <td data-label="Part / spec">—</td>
+          <td data-label="New" colspan="2">Already owned — no purchase.</td>
+          <td data-label="Used / salvage">Needed for fuse, heater resistance, B+, and relay contact checks.</td>
+        </tr>
+        <tr class="price-row" data-part="PB Blaster 16-PB" data-source="Home Depot / Amazon" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">Penetrating lubricant</td>
+          <td data-label="Part / spec">PB Blaster 16-PB / 16-PB-DS, 11 oz, or equivalent</td>
+          <td data-label="New">Home Depot 11 oz listing: <a href="https://www.homedepot.com/p/Blaster-11-oz-PB-Penetrating-Oil-16-PB-DS/310486628">page here</a> — price not loaded (HTTP 403).<br>
+          Amazon <a href="https://www.amazon.com/dp/B000I2079E">B000I2079E</a> — price not loaded (page did not return usable HTML).<br>
+          A third-party index listed DK Hardware at $9.92; that page also did not load here, so it is not used as a price.</td>
+          <td data-label="Used / salvage">—</td>
+          <td data-label="Notes">Soak seized O2-sensor threads. Clean the boss before the new sensor goes in.</td>
+        </tr>
+        <tr class="price-row" data-part="Permatex 77124" data-source="Amazon" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">Nickel anti-seize (not copper)</td>
+          <td data-label="Part / spec">Permatex 77124, 8 oz brush-top, copper-free</td>
+          <td data-label="New">
+            Price not loaded — <a href="https://www.amazon.com/Permatex-77124-Nickel-Anti-Seize-Lubricant/dp/B0002UENJ2">Permatex 77124</a> (Amazon page did not return a usable price on re-check). An earlier load in this session showed $20.98; treat that figure as unverified until the page is opened again.
+          </td>
+          <td data-label="Used / salvage">—</td>
+          <td data-label="Notes">Threads only; keep it off the sensor tip. Copper anti-seize is the wrong chemistry around these sensors.</td>
+        </tr>
+        <tr class="price-row" data-part="O2 sensor socket 22mm" data-source="parts store" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">O2 sensor socket</td>
+          <td data-label="Part / spec">22 mm / 7/8 in, with a slot for the pigtail</td>
+          <td data-label="New">Price not loaded this session; any major parts store carries one.</td>
+          <td data-label="Used / salvage">—</td>
+          <td data-label="Notes">ClubLexus and the factory SST 09224-00010 both exist so you do not twist the wire.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">Amazon, eBay, Crutchfield, AutoZone, Home Depot, and Car-Part.com often refused automated fetches. If you need a current cart price, open the link on your phone. Do not treat a blocked page as a missing product.</p>
+</section>
+
+<section id="front-clip">
+  <p class="kicker">Section 3</p>
+  <h2>Front Clip</h2>
+  <p>The second-gen IS (XE20, 2006–2013) was refreshed more than once. A 2007 bumper, grille, and lamps will not quietly accept every later piece. This is the shape of those changes, plus what actually bolts to a 2006–2008 car.</p>
+
+  <h3>What changed, year by year</h3>
+  <ul class="clean">
+    <li><strong>2006–2008 (pre-facelift), including this 2007:</strong> original front bumper, grille, and headlamps.</li>
+    <li><strong>2009–2010:</strong> new front bumper and grille. Headlamp <em>outer shape</em> stays the same as 2006–2008. Rear lamps pick up LEDs with amber turn signals. Several ClubLexus write-ups say 2006–2010 cars share fog lamps, and that a 2009 bumper on a 2006–2008 car needs the matching 2009 grille; fogs may carry over. Headlight-to-bumper brackets are a known catch — the 2009–2010 bracket has been blamed for keeping a 2011 bumper from sitting correctly.</li>
+    <li><strong>2011–2013:</strong> bumper changes again. Optional HID / LED-DRL-strip headlamps (halogen cars could still get the older internal look). Tails move to clear turn signals. The 2011 F Sport bumper, lips, and grilles belong to this face. Sewell’s OEM-style F Sport conversion kit was described on ClubLexus as a 2009-and-up kit, not a 2006–2008 kit.</li>
+    <li><strong>IS F (USE20):</strong> its own bumper, wider fenders, and side skirts. The IS F bumper is wider because the fenders are wider. Jeff Lange’s summary on ClubLexus: a stock IS F bumper is not a direct bolt-on to an IS 250; it can be modified, or you can also fit IS F fenders and skirts. Aftermarket “IS F style” bumpers made for the ISx50 (IS 250 / IS 350) are the usual bolt-on path. IS F fenders are wider than IS 250 / IS 350 fenders (one 2006–2010 write-up estimated “about a half inch or so” per side; treat that as a forum estimate, not a factory dimension).</li>
+  </ul>
+
+  <h3>Conversion paths and fitment caveats</h3>
+  <div class="callout">
+    <ul class="clean">
+      <li>A bumper swap to a later face almost always needs the matching upper and lower grilles. Fog lamps, fog brackets, lips, and the small headlight bumper brackets are the pieces people miss.</li>
+      <li>2006–2008 to 2011 F Sport is not a documented “one box, no drama” OEM kit the way some 2009+ cars had. Budget for brackets, grilles, and test-fitting.</li>
+      <li>2011 LED-strip headlamps can be made to work in earlier cars, but they are not a no-wire swap (ClubLexus mentions a relay to prevent hyperflash and pinning work if you want the DRL to stay on).</li>
+      <li>A genuine IS F bumper plus stock IS 250 fenders will not line up without modification. Aftermarket IS F-<em>look</em> bumpers designed for 2006–2013 IS 250/350 are the intended shortcut.</li>
+      <li>Most aftermarket covers ship <strong>unpainted in primer or black PP</strong>. Paint them to the code on the door jamb. Parking-sensor (PDC) holes are kit-specific — several “IS F look” covers are sold without PDC or without fogs.</li>
+    </ul>
+  </div>
+
+  <h3>Deep blue paint match</h3>
+  <p>Read the paint code on the <strong>driver’s door-jamb label</strong> (Lexus format is typically C/TR: color / trim). Have any bumper, lip, or flare painted to that exact code. Do not order paint from a nickname alone.</p>
+  <p>For the 2007 US-market IS, the blues (and the one near-blue) confirmed in ImportArchive, PaintRef, and the 2007 Canadian specification sheet are:</p>
+  <ul class="clean">
+    <li><strong>Breakwater Blue Metallic — 8R6</strong> (also printed as 08R6). Offered on the IS from 2006–2010. This is the actual mid-blue metallic, and the one most people mean by a blue 2007 IS.</li>
+    <li><strong>Black Sapphire Pearl — 8U0</strong> (08U0). Offered 2007–2010. A very dark blue-black pearl, not a bright blue.</li>
+  </ul>
+  <p><strong>8T5 and 8S6 were not found as 2007 IS colors</strong> in those sources. 8S6 (Nautical Blue Metallic) appears on some all-Lexus 2007 touch-up lists, but not as a confirmed IS color. <strong>Blue Onyx Pearl (8P8)</strong> was a 2006 IS color, not listed for 2007. <strong>Ultrasonic Blue (8U1)</strong> shows up later (PaintRef lists it from 2008; ImportArchive places it on later F Sport / IS F cars), not as a 2007 IS sedan color. AutomotiveTouchup’s 2007 IS page also lists several other blues (8M6, 8N6, 8N8, 8P4, 8P8); those were not confirmed as US 2007 IS offerings by ImportArchive or PaintRef, so do not use them unless the jamb sticker actually says so.</p>
+
+  <h3>Example new prices (unpainted unless noted)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Source</th><th>Price loaded Dec 4, 2026 PT</th><th>Fitment notes</th></tr>
+      </thead>
+      <tbody>
+        <tr class="price-row" data-part="Octane F-Sport style PP bumper 273279" data-source="Octane Motorsports" data-price="776.98" data-date="2026-12-04">
+          <td data-label="Item">F-Sport style PP front bumper conversion, 2006–2013 IS 250 / IS 350 (SKU 273279)</td>
+          <td data-label="Source"><a href="https://www.octanemotorsports.com/2006-2013-lexus-is250-is350-f-sport-style-polypropylene-front-bumper-conversion-273279.html">Octane Motorsports</a></td>
+          <td data-label="Price loaded Dec 4, 2026 PT"><span class="price">$776.98</span> (was $1,035.97), plus <span class="price">$250.00</span> shipping in the lower 48. Unpainted black PP. Package includes bumper cover and a pair of fog lamps. No emblem, no instructions listed.</td>
+          <td data-label="Fitment notes">Listed for 2006–2013 sedan and convertible. Still confirm brackets, grille, and PDC before you buy.</td>
+        </tr>
+        <tr class="price-row" data-part="Eterna ISF-look bumper ER-BP276-F-1" data-source="Eterna Motorworks" data-price="689.99" data-date="2026-12-04">
+          <td data-label="Item">IS F–look front bumper, 2006–2011 IS 250, with grille, without fog lamps, without PDC</td>
+          <td data-label="Source"><a href="https://eternamotorworks.com/products/lexus-is-xe20-fsport-front-bumper-conversion-2006-2013">Eterna Motorworks</a></td>
+          <td data-label="Price loaded Dec 4, 2026 PT"><span class="price">$689.99</span>, in stock on the loaded page. Title on the page: “2006-2011 LEXUS IS250 ISF Look Front Bumper W/O Fog Lamp W/ Grille W/O PDC.”</td>
+          <td data-label="Fitment notes">This is an ISx50-fit aftermarket IS F–style cover, not a genuine IS F bumper. Paint and fogs are extra if you want them.</td>
+        </tr>
+        <tr class="price-row" data-part="eBay aftermarket bumper kits" data-source="eBay" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">Aftermarket 2IS-to-later / F Sport style kits on eBay</td>
+          <td data-label="Source"><a href="https://www.ebay.com/itm/406967492883">eBay item 406967492883</a>; <a href="https://www.ebay.com/itm/298699418236">item 298699418236</a> (2021+ F Sport style — a different look than 2011)</td>
+          <td data-label="Price loaded Dec 4, 2026 PT">Prices not loaded (eBay returned 403). A search snippet showed $365 for one 2IS-to-3IS style kit; confirm on the item page. Those links were not verified beyond the search index.</td>
+          <td data-label="Fitment notes">Read the year range and whether fogs, grille, and PDC cutouts are included. “3IS” and “2021+ F Sport” kits are aftermarket restyles, not OEM 2011 parts.</td>
+        </tr>
+        <tr class="price-row" data-part="used OEM 2009-2013 bumpers" data-source="Car-Part / eBay" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">Used OEM 2009–2013 bumpers, grilles, lamps, IS F fenders</td>
+          <td data-label="Source"><a href="https://www.car-part.com/">Car-Part.com</a> and eBay</td>
+          <td data-label="Price loaded Dec 4, 2026 PT">Prices not loaded; use those search pages and match by year, sensor holes, and paint code.</td>
+          <td data-label="Fitment notes">A used OEM 2011 bumper may still need its own grilles and brackets on a 2007.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section id="exterior-styling">
+  <p class="kicker">Section 4</p>
+  <h2>Exterior Styling</h2>
+  <p>This section covers aftermarket and accessory body styling for a <strong>2006–2008 (pre-facelift) XE20 sedan</strong> — Tyler’s 2007 IS 250 AWD (GSE25). Lips, skirts, and bumpers are year-specific: a 2009+ or 2011 F Sport lip will not bolt to the 2007 bumper without a bumper conversion (see Front Clip). Most parts below are listed for IS 250 / IS 350 sedans; confirm AWD (GSE25) with the seller, because Japanese catalogs often print only GSE20/21 (RWD). Rear bumpers and diffusers can depend on exhaust cutouts (single vs dual). Prices were loaded December 4, 2026, Pacific Time, or are marked not loaded / unverified.</p>
+
+  <div class="callout note">
+    <p><strong>Paint.</strong> Confirm the code on the driver door-jamb C/TR label before ordering paint. For a 2007 IS the confirmed colors are <strong>Breakwater Blue Metallic — 8R6</strong> and <strong>Black Sapphire Pearl — 8U0</strong>. Most aftermarket aero ships <strong>unpainted</strong> (primer, gelcoat, or raw FRP/PU/carbon). Paint and bodywork are extra.</p>
+  </div>
+
+  <div class="callout alert">
+    <p><strong>Widebody and flares are not bolt-on cosmetics.</strong> A true widebody or over-fender kit means cutting or replacing fenders, then an alignment and wheel-offset / width changes so the tires fill the new arches and do not rub (AWD inner clearance included). Even “30 mm / 40 mm” flare kits typically need test-fit, possible trimming, and paint. Budget the fabrication, not just the part.</p>
+  </div>
+
+  <div class="callout">
+    <p><strong>What was checked and not found.</strong> Official Rocket Bunny / Pandem catalogs (<a href="https://www.rocketbunnypandem.com/collections/lexus">rocketbunnypandem.com Lexus collection</a>) list RC / RC-F kits, not a 2006–2013 IS 250/350 sedan widebody. No genuine Pandem/Rocket Bunny kit for the XE20 sedan was found. A LEXON × Rocket Bunny widebody lip kit exists for the <em>IS-C convertible (2010–2015)</em>, not this 2007 sedan. Alibaba “Rocket Bunny” kits for later (2013–2020) IS cars are not a TRA Kyoto / Pandem catalog item. Rexpeed was checked; no verified XE20 sedan lip, spoiler, or widebody kit was found on the official catalog, so none is listed here. 2011+ F Sport front lips are for the later bumper and are not a no-drama swap on a 2007.</p>
+  </div>
+
+  <h3>Verified options (compact shortlist)</h3>
+  <p class="fine">These are the cleanest live listings found for a 2007 pre-facelift sedan. Links go to the page that was loaded. Yen prices are official Japanese list figures, not a converted “US street price.”</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Brand / kit</th>
+          <th>Material</th>
+          <th>Price (Dec 4, 2026 PT)</th>
+          <th>New / used / custom</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="price-row" data-part="FL0607LXIS-TS" data-source="Seibon official" data-price="440.00" data-date="2026-12-04">
+          <td data-label="Category">Front lip</td>
+          <td data-label="Brand / kit">Seibon TS-style lip, 2006–2008 IS 250/350 only (FL0607LXIS-TS). Official page is 2006–2008, not the later bumper.</td>
+          <td data-label="Material">Carbon fiber</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$440.00</span> sale / <span class="price">$880.00</span> regular on the official Seibon page. Import Parts Pro listed <span class="price">$422.40</span> (was $480.00); that dealer page titled the part “06-09,” which is less precise than Seibon’s own 2006–2008 fitment.</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://seiboncarbon.com/ts-style-carbon-fiber-front-lip-for-2006-2008-lexus-is250-350.html">seiboncarbon.com (official)</a></td>
+        </tr>
+        <tr class="price-row" data-part="RS0607LXIS-OE" data-source="Import Parts Pro" data-price="369.60" data-date="2026-12-04">
+          <td data-label="Category">Rear trunk spoiler</td>
+          <td data-label="Brand / kit">Seibon OEM-style spoiler, 2006–2007 IS 250/350 (RS0607LXIS-OE). Chassis printed as GSE20L, GSE21L, USE20L — GSE25 (AWD) is not listed; a trunk spoiler is usually body-shared, but confirm.</td>
+          <td data-label="Material">Carbon fiber</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$369.60</span> (was $420.00) at Import Parts Pro. Official Seibon product URL for this spoiler was not loaded in this session; the dealer page was.</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://www.importpartspro.com/rs0607lxisoe.html">importpartspro.com</a></td>
+        </tr>
+        <tr class="price-row" data-part="HD0607LXIS-OE" data-source="Seibon official" data-price="1300.00" data-date="2026-12-04">
+          <td data-label="Category">Hood</td>
+          <td data-label="Brand / kit">Seibon OEM-style carbon hood, 2006–2013 IS 250/350 (HD0607LXIS-OE). Seibon also lists TS / TSII hoods at $1,500. Read the hood-pin and heat-shield warnings on the official page; confirm latches on an AWD (GSE25) car.</td>
+          <td data-label="Material">Carbon fiber</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$1,300.00</span> official (OEM-style).</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://seiboncarbon.com/oem-style-carbon-fiber-hood-for-2006-2013-lexus-is250-350-and-2010-2012-lexus-is-c.html">seiboncarbon.com (official)</a></td>
+        </tr>
+        <tr class="price-row" data-part="EXD-118815" data-source="Octane Motorsports" data-price="552.50" data-date="2026-12-04">
+          <td data-label="Category">4-piece body kit (lip, skirts, rear lip)</td>
+          <td data-label="Brand / kit">Duraflex I-Spec kit, 2006–2008 IS 250/350 only (EXD-118815). Test-fit, sand, and paint; mods may be required.</td>
+          <td data-label="Material">FRP (fiberglass with flexible resin)</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$552.50</span> (was $813.00) plus <span class="price">$235.00</span> shipping in the lower 48 at Octane.</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://www.octanemotorsports.com/2006-2008-lexus-is-series-is250-is350-duraflex-i-spec-body-kit-4-piece-248342.html">octanemotorsports.com</a></td>
+        </tr>
+        <tr class="price-row" data-part="108672" data-source="Extreme Dimensions" data-price="169.30" data-date="2026-12-04">
+          <td data-label="Category">Front lip</td>
+          <td data-label="Brand / kit">Duraflex I-Spec front lip, 2006–2008 (PN 108672). Page says “fits all models” IS 250 / IS 350.</td>
+          <td data-label="Material">FRP / fiberglass</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$169.30</span> (was $249.00), in stock at Extreme Dimensions.</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://www.extremedimensions.com/products/108672-2006-2008-lexus-is-duraflex-i-spec-front-lip">extremedimensions.com</a></td>
+        </tr>
+        <tr class="price-row" data-part="107774" data-source="Extreme Dimensions" data-price="373.27" data-date="2026-12-04">
+          <td data-label="Category">Side skirts</td>
+          <td data-label="Brand / kit">Duraflex W-1 side skirts, 2006–2013 IS 250/350 (PN 107774).</td>
+          <td data-label="Material">FRP / fiberglass</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$373.27</span> (was $549.00) at Extreme Dimensions.</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://www.extremedimensions.com/products/107774-2006-2013-lexus-is-duraflex-w-1-side-skirts">extremedimensions.com</a></td>
+        </tr>
+        <tr class="price-row" data-part="115277" data-source="Extreme Dimensions" data-price="277.40" data-date="2026-12-04">
+          <td data-label="Category">Front fender flares (30 mm)</td>
+          <td data-label="Brand / kit">Duraflex MSR 30 mm front flares, 2006–2010 (PN 115277). These are flares, not a full widebody; cutting or rolling may still be required. A matching 40 mm rear flare (PN 115278) appeared on a Duraflex catalog page at about $280 special / $413 MSRP, but a dedicated product URL was not loaded (a guessed slug returned 404), so that rear-flare price is unverified.</td>
+          <td data-label="Material">FRP / fiberglass</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$277.40</span> (was $408.00), in stock.</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://www.extremedimensions.com/products/115277-2006-2010-lexus-is-duraflex-msr-30mm-fender-flare">extremedimensions.com</a></td>
+        </tr>
+        <tr class="price-row" data-part="IKN-BLF-LXIS06F" data-source="Octane Motorsports" data-price="123.53" data-date="2026-12-04">
+          <td data-label="Category">Front lip (budget PU)</td>
+          <td data-label="Brand / kit">Ikon Motorsports MDA-style PU lip, 2006–2008 only (BLF-LXIS06F). A PM-style lip (BLF-LXIS06PM) was also in stock at $132.99 + $69.00 shipping. eBay generic PU lips appeared in search snippets around $90–$100; those item pages were not loaded (often 403), so eBay prices are not used here.</td>
+          <td data-label="Material">Polyurethane</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$123.53</span> (was $130.03) plus <span class="price">$69.00</span> shipping, in stock at Octane.</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://www.octanemotorsports.com/2006-2008-lexus-is250-is350-mda-style-polyurethane-front-bumper-lip-276625.html">octanemotorsports.com</a></td>
+        </tr>
+        <tr class="price-row" data-part="IKN-CB-A013190" data-source="Octane Motorsports" data-price="271.31" data-date="2026-12-04">
+          <td data-label="Category">Front lip + side skirts</td>
+          <td data-label="Brand / kit">Ikon Motorsports PM-style PU lip and skirts, 2006–2008 (CB-A013190). Pre-facelift bumper only.</td>
+          <td data-label="Material">Polyurethane</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$271.31</span> (was $285.59) plus <span class="price">$99.00</span> shipping, in stock.</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://www.octanemotorsports.com/2006-2008-lexus-is250-is350-jdm-pm-style-polyurethane-front-lip-side-skirts-276712.html">octanemotorsports.com</a></td>
+        </tr>
+        <tr class="price-row" data-part="06LXIS34DTNR-099" data-source="VIS Racing" data-price="1074.00" data-date="2026-12-04">
+          <td data-label="Category">3-piece body kit (lip, skirts, rear lip)</td>
+          <td data-label="Brand / kit">VIS Racing Techno R full kit, 2006–2008 4-door. Includes Techno R front lip, side skirts, and rear lip (primered FRP).</td>
+          <td data-label="Material">FRP / fiberglass</td>
+          <td data-label="Price (Dec 4, 2026 PT)"><span class="price">$1,074.00</span> on the official VIS product page.</td>
+          <td data-label="New / used / custom">New</td>
+          <td data-label="Link"><a href="https://visracing.com/products/2006-2008-lexus-is-250350-4dr-techno-r-full-kit-06lxis34dtnr-099">visracing.com</a></td>
+        </tr>
+        <tr class="price-row" data-part="Artisan Spirits 3P GSE2# early" data-source="Artisan Spirits official" data-price="" data-date="2026-12-04">
+          <td data-label="Category">3-piece aero kit (front bumper, side steps, rear bumper)</td>
+          <td data-label="Brand / kit">Artisan Spirits, official Japan lineup for IS 350/250 GSE 2# early (2005.9–2008.9) — this is the 2007 bumper period. Specify early vs mid-cycle front bumper, and single vs dual muffler on the rear bumper. A separate FRP fender kit is ¥110,000 ex-tax and is the widebody-style piece (marker lamps / mesh work may be needed; expect cutting). Trunk and rear roof spoilers are listed at ¥42,000 each but marked 販売終了 (out of production). TORQEN UK also lists the side skirts made-to-order at £954 incl. VAT / £795 excl. for IS 350 06–12.</td>
+          <td data-label="Material">FRP</td>
+          <td data-label="Price (Dec 4, 2026 PT)">Official ex-tax (税抜): front bumper ¥88,000; side step ¥75,000; rear bumper ¥80,000; 3-piece kit ¥228,000; fender kit ¥110,000. No live USD street price was loaded. These are made to order from Japan, unpainted.</td>
+          <td data-label="New / used / custom">New, made to order (Japan)</td>
+          <td data-label="Link"><a href="https://artisanspirits.co.jp/artisanspirits/car-lineup/lexus/is/is_2-af-ssl-ars/index.html">artisanspirits.co.jp (official)</a>; skirts also at <a href="https://www.torqen.uk/brands/artisan-spirits/lexus/is/35045-artisan-spirits-side-skirts-lexus-is350-06-12.html">torqen.uk</a></td>
+        </tr>
+        <tr class="price-row" data-part="Wald Sports Line 3P pre-MC" data-source="Wald official" data-price="" data-date="2026-12-04">
+          <td data-label="Category">3-piece aero kit + trunk spoiler</td>
+          <td data-label="Brand / kit">Wald Sports Line, official pre-facelift page: IS 250/350 GSE20/21 M/C before (H17.09–H20.09), which covers a 2007. GSE25 (AWD) is not printed — confirm fitment. Rear skirt note: diffuser holes are not cut; the net is sold separately. A Vivid Racing US listing for a Wald IS 250 06–10 kit was not usable (the URL returned HTTP 405, not a 404) and is not cited as a live price.</td>
+          <td data-label="Material">Not printed on the official price table — confirm FRP/PU with a dealer before ordering.</td>
+          <td data-label="Price (Dec 4, 2026 PT)">Official tax-included (税込): 3-piece kit (front spoiler, side steps, rear skirt) ¥266,200; front spoiler, rear skirt, or trunk spoiler ¥79,200 each; side steps ¥112,200. No live USD dealer price was loaded.</td>
+          <td data-label="New / used / custom">New, made to order (Japan)</td>
+          <td data-label="Link"><a href="https://wald.co.jp/carrange/20is_b_sp/">wald.co.jp pre-facelift Sports Line</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Other verified pieces, and caveats</h3>
+  <ul class="clean">
+    <li><strong>Aimgain Pure VIP GT side skirts</strong> (FRP, unpainted, special order from Japan): <span class="price">$1,320.00</span> at PMD for 2006–2013 IS, SKU AIM-PVIPGT-20IS-ZK-SS-FRP. Confirm year, grade, and chassis (JDM vs US). The page says a matching Pure VIP GT kit is also available; a full-kit USD price was not loaded. <a href="https://pmddriven.com/products/ag-vpgt-is06-ss">pmddriven.com</a>.</li>
+    <li><strong>Duraflex I-Spec side skirts only</strong> (2006–2013, including convertibles on that listing): <span class="price">$214.20</span> (was $315.00) plus <span class="price">$135.00</span> shipping at Octane, unpainted; mods may be required. <a href="https://www.octanemotorsports.com/2006-2013-lexus-is-series-is250-is350-is250c-is350c-duraflex-i-spec-side-skirts-rocker-panels-2pc-p-175248.html">octanemotorsports.com</a>.</li>
+    <li><strong>Lexus accessory rear spoiler.</strong> A painted trunk spoiler was a 2007 accessory. The Canadian 2007 specification sheet listed a rear spoiler in 8R6 and 8U0 at $621.00 CAD each — that is period brochure pricing, not a live December 2026 US dealer price. A current US part number and price for a 2007-specific spoiler were not loaded. Do not order a 2011–2013 F Sport lip or spoiler and assume it fits the 2007 bumper or trunk without checking the part.</li>
+    <li><strong>LEXON FRP front lip</strong> for 2006–2008 IS (LXN-LEIS001) exists on an FR SPORT page, but the live listing showed a non-credible $60,000 placeholder and sold-out status. Price not loaded; do not use that figure.</li>
+    <li><strong>JPMCarbon “F Style” carbon trunk spoiler</strong> for 2006–2013 IS 250/350 sedan was listed at <span class="price">$199.95</span>, but the product page also showed the variant as sold out. Treat stock and the live price as needing a fresh check: <a href="https://www.jpmcarbon.com/products/f-style-carbon-fiber-trunk-spoiler-fits-for-2006-2013-lexus-is250-is350-isf-sedan-only-copy">jpmcarbon.com</a>.</li>
+    <li><strong>Standalone rear diffuser.</strong> No verified OEM, Seibon, or Pandem standalone rear diffuser for this 2007 sedan was loaded as a clean product page. Wald’s rear skirt is sold with the diffuser holes uncut. Artisan’s rear bumper is the closer Japan-aero path if a finished rear valance is the goal.</li>
+  </ul>
+</section>
+
+<section id="interior">
+  <p class="kicker">Section 5</p>
+  <h2>Interior</h2>
+  <p>The goal — deep blue, color-matched, with carbon-fiber accents — is mostly a custom path. Factory 2007 IS interiors were leather or premium leather with metallic dash accents, not a carbon-fiber cabin, and not a “deep blue everywhere” package in the official color charts reviewed for this report.</p>
+  <p>Cars.com lists 2007 IS 250 interior colors as <strong>Grey, Medium Blue, and Ash</strong>. That “Medium Blue” is the only factory-blue interior lead found, and it was not named in the 2007 Canadian specification sheet (which lists leather packages and Cashmere floor mats, but not a deep-blue interior color). Confirm the trim code on the door-jamb C/TR label before hunting used seats. If the car is already black, gray, or ash, the realistic ways to get a deep blue cabin are: dye or reupholster the seats and door cards, add blue stitching or inserts, or wrap selected panels. A ready-made deep-blue dash kit for this car was not found.</p>
+
+  <h3>Carbon-fiber and black trim</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Source</th><th>Price</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr class="price-row" data-part="Zeta Composites carbon interior kit 2006-2013" data-source="Zeta Composites" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">Real carbon-fiber interior complete kit (gauges, vents, doors, console, shifter, cup holder) for 2006–2013 IS 250</td>
+          <td data-label="Source"><a href="https://zetacomposites.com/products/2006-2013-lexus-is250-carbon-fiber-dash-vent-trim-kit">Zeta Composites</a></td>
+          <td data-label="Price">A product index listed <span class="price">$449</span>, out of stock. The live page was not loaded (bot check / 403), so treat that price as unverified until you open the link.</td>
+          <td data-label="Notes">Adhesive overlay / retexture kit, not a factory swap. Choose weave at order time if the page is up.</td>
+        </tr>
+        <tr class="price-row" data-part="NVCNX B0DG4LL99L" data-source="Amazon" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">NVCNX carbon-look center-console / gear-panel overlay, 3-piece, 2006–2013 IS 250/350</td>
+          <td data-label="Source"><a href="https://www.amazon.com/NVCNX-2006-2013-2010-2015-Accessories-Interior/dp/B0DG4LL99L">Amazon B0DG4LL99L</a> (related: <a href="https://www.amazon.com/NVCNX-2006-2013-2010-2015-Accessories-Interior/dp/B0DG5CXXFX">B0DG5CXXFX</a>)</td>
+          <td data-label="Price">A product index listed <span class="price">$34.99</span>. The full Amazon page did not load in this session — confirm the current price at the link.</td>
+          <td data-label="Notes">Peel-and-stick covers. These are accent pieces, not a full dash. ClubLexus has a long history of cheap overlay kits fitting poorly around the console; dry-fit before you commit, or wrap the original pieces off the car for a cleaner edge.</td>
+        </tr>
+        <tr class="price-row" data-part="vinyl wrap / hydro-dip" data-source="local shop" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">Hydro-dip or vinyl wrap (3M DI-NOC and similar)</td>
+          <td data-label="Source">Local trim or wrap shop; DIY film</td>
+          <td data-label="Price">Not quoted here (shop labor varies).</td>
+          <td data-label="Notes">ClubLexus consensus on later-year interior swaps: 2006–2008 and 2009+ share many console wood pieces, but <strong>front door switch panels changed</strong>, and the vents / nav surround differ. Do not buy a 2009+ door-switch overlay for a 2007 without checking. Wrapping the original parts, removed from the car, is the cleaner route.</td>
+        </tr>
+        <tr class="price-row" data-part="used OEM console / armrest" data-source="Car-Part / eBay" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">Center console / armrest / later-year parts</td>
+          <td data-label="Source">Used OEM via <a href="https://www.car-part.com/">Car-Part.com</a> or eBay</td>
+          <td data-label="Price">Prices not loaded.</td>
+          <td data-label="Notes">A later-year armrest or console lid can be a swap if the clips match; confirm 2006–2008 vs 2009+ photos before buying. Deep blue lids are unlikely to exist as stock pieces.</td>
+        </tr>
+        <tr class="price-row" data-part="custom blue upholstery" data-source="custom shop" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Item">Blue upholstery or accents</td>
+          <td data-label="Source">Custom interior shop; used “Medium Blue” leather only if that trim actually exists on a wrecked 2007</td>
+          <td data-label="Price">Not quoted; custom work.</td>
+          <td data-label="Notes">No off-the-shelf deep-blue leather kit for this car was found. Piping, contrast stitching, seat inserts, or a full re-cover are the honest options.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="stereo">
+  <p class="kicker">Section 6</p>
+  <h2>Stereo</h2>
+  <p>On a 2007 IS 250, the factory radio type matters more than the double-DIN brand you like. Identify what is in the car before ordering a dash kit. The three questions are: <strong>navigation or not</strong>, <strong>Mark Levinson or not</strong>, and whether climate controls live in the screen.</p>
+
+  <h3>Identify the factory unit</h3>
+  <ul class="clean">
+    <li><strong>Non-nav, non–Mark Levinson:</strong> smaller head unit, physical climate panel below. This is the only setup that the common Metra / Scosche double-DIN dash kits are written for.</li>
+    <li><strong>Factory navigation:</strong> larger screen. Climate functions are tied into that unit. A standard double-DIN kit will not just “drop in.” You need a nav-specific solution (GROM interface behind the factory screen, a nav-specific fascia, or a full dash replacement that re-creates climate controls).</li>
+    <li><strong>Mark Levinson:</strong> speaker badges, more speakers, a trunk-mounted external amp, and usually a subwoofer. Replacing the radio without an amp interface will leave you with no sound, or very poor sound, from the ML amp. Metra’s own 99-8163 notes say the kit <strong>will not retain the factory amplifier</strong>; it includes an amp-bypass harness, and the factory amp must still be left plugged in for HVAC to work on some bypass setups. If you want to keep ML, do not treat 99-8163 as a complete audio solution.</li>
+  </ul>
+  <p>A 2007 IS 250 AWD write-up of a Scosche ITCLS01B install is on ClubLexus; that owner specifically did <em>not</em> have Mark Levinson or factory nav. That is the happy path for a conventional double-DIN + CarPlay radio.</p>
+
+  <h3>Double-DIN path (non-nav cars)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Piece</th><th>Verified part</th><th>Price loaded Dec 4, 2026 PT</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr class="price-row" data-part="Metra 99-8163" data-source="AVLeaderz" data-price="464.95" data-date="2026-12-04">
+          <td data-label="Piece">Dash / fascia kit with climate touchscreen</td>
+          <td data-label="Verified part">Metra <a href="https://www.metraonline.com/product/99-8163">99-8163</a> TurboTouch, Lexus IS series without nav, 2006–2015</td>
+          <td data-label="Price loaded Dec 4, 2026 PT">
+            <span class="tag best">Best loaded: AVLeaderz $464.95</span> — <a href="https://www.avleaderz.com/products/me-99-8163">AVLeaderz ME-99-8163</a><br>
+            MCOR Automotive <span class="price">$489.99</span> — <a href="https://shop.mcorautomotive.com/products/metra-99-8163">mcor listing</a> (listed price confirmed; page showed sold out on re-check)
+          </td>
+          <td data-label="Notes">ISO DIN with pocket or ISO double-DIN. Two-tone gray/black. Includes Axxess touchscreen interface and wiring, antenna adapter, and an amp-bypass harness. Does <strong>not</strong> retain the factory amp. Does not provide VSS / parking-brake / reverse outputs for aftermarket nav. Official Metra fitment lists 2006–2015 IS 250 / IS 350, without factory nav.</td>
+        </tr>
+        <tr class="price-row" data-part="Scosche ITCLS01B" data-source="Crutchfield" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Piece">Alternate dash kit</td>
+          <td data-label="Verified part">Scosche <a href="https://www.crutchfield.com/p_142LS01B/Scosche-ITCLS01B-Dash-and-Wiring-Kit-Gray.html">ITCLS01B</a></td>
+          <td data-label="Price loaded Dec 4, 2026 PT">Crutchfield lists it as <strong>no longer available</strong>. The Crutchfield and Amazon pages did not return a usable live price (Crutchfield 403; Amazon page did not parse).</td>
+          <td data-label="Notes">Same job as 99-8163: single- or double-DIN in 2006–2013 non-nav IS models, with a replacement climate touchscreen. Confirm current availability before planning around it.</td>
+        </tr>
+        <tr class="price-row" data-part="TYTO-01" data-source="Freeman's Car Stereo" data-price="129.95" data-date="2026-12-04">
+          <td data-label="Piece">Factory-amp retention (Mark Levinson / amplified audio)</td>
+          <td data-label="Verified part">Metra / Axxess <a href="https://freemanscarstereo.com/products/ty-to01">TYTO-01</a> Toyota/Lexus amp interface</td>
+          <td data-label="Price loaded Dec 4, 2026 PT"><span class="price">$129.95</span> at Freeman’s Car Stereo, loaded.</td>
+          <td data-label="Notes">Fitment list includes IS 250 2006–2009. This is the retain-the-amp piece, not the bypass. Use this (or a current Axxess equivalent) if the car has ML and you want the factory amp to keep working.</td>
+        </tr>
+        <tr class="price-row" data-part="AX-AB-LX2" data-source="Audio Jam" data-price="18.00" data-date="2026-12-04">
+          <td data-label="Piece">Amp bypass only</td>
+          <td data-label="Verified part">Axxess <a href="https://audiojamonline.com/products/axxess-ax-ab-lx2-lexus-is-series-amp-bypass-harness-2006-2009-axablx2">AX-AB-LX2</a> (2006–2009 IS)</td>
+          <td data-label="Price loaded Dec 4, 2026 PT"><span class="price">$18.00</span> listed, but the loaded page said <strong>out of stock</strong>.</td>
+          <td data-label="Notes">Bypasses the factory amp rather than retaining it. Metra warns that with AX-AB-LX2 / AX-AB-LX3, the factory amp must remain plugged in for HVAC on the TurboTouch setups. Not the right part if you want Mark Levinson to play.</td>
+        </tr>
+        <tr class="price-row" data-part="SWC / antenna (in 99-8163)" data-source="included" data-price="" data-date="2026-12-04">
+          <td data-label="Piece">Steering-wheel controls and antenna</td>
+          <td data-label="Verified part">Included with Metra 99-8163 per Metra’s product notes (Axxess interface + antenna adapter in the kit)</td>
+          <td data-label="Price loaded Dec 4, 2026 PT">Included in the kit price above, when you buy 99-8163.</td>
+          <td data-label="Notes">If you build a kit from loose pieces, you need a vehicle-specific SWC interface and a Toyota/Lexus antenna adapter. Do not assume a bare radio harness is enough.</td>
+        </tr>
+        <tr class="price-row" data-part="aftermarket double-DIN radio" data-source="various" data-price="not-loaded" data-date="2026-12-04">
+          <td data-label="Piece">Aftermarket radio with Apple CarPlay / Android Auto</td>
+          <td data-label="Verified part">Any standard double-DIN chassis (Pioneer, Sony, Alpine, etc.) once the 99-8163 (or equivalent) fascia is in</td>
+          <td data-label="Price loaded Dec 4, 2026 PT">Not quoted; depends on the unit you pick. Buy it to fit a double-DIN opening, not “Lexus-specific,” if you go this route.</td>
+          <td data-label="Notes">The CarPlay/Android Auto part is in the radio, not in the Lexus dash kit. This path is real for non-nav cars. It is not plug-and-play on a factory nav climate screen.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Keep-the-factory-screen path (nav cars, and a cleaner ML option)</h3>
+  <p>If the car has factory navigation (or you simply want CarPlay on the original screen), a plug-and-play interface is the documented approach:</p>
+  <ul class="clean">
+    <li><strong>GROM VLite VT2</strong> for 2007 IS 250 / 350 / IS F — wired and wireless Apple CarPlay and Android Auto on the factory screen, factory camera and climate retained. Official price loaded: <strong>$599.95</strong> at <a href="https://gromaudio.com/store/vlite/all/lexus-is-250-350-is-f-2007-vlite-vt2-carplay%C2%AE-android%C2%AE-auto-infotainment-system-navigation-upgrade.html">gromaudio.com</a>.</li>
+    <li><strong>GROM VLine VL2, part LEX5VL2</strong> — fuller Android computer behind the factory nav/LCD, 2006–2009 IS 250/350/F. Listed at <strong>$749.95</strong> on <a href="https://www.germanaudiotech.com/products/select-lexus-toyota-2006-2009-vline-vl2-infotainment-system-upgrade-video-interface">German Audio Tech</a>. Confirm screen type and connectors before ordering; this is aimed at factory-nav LCD cars.</li>
+  </ul>
+  <p>ClubLexus also discusses Chinese 9-inch plug-and-play nav replacements and 10-inch “Tesla style” dashes (Phoenix and similar). Those can work, including on some ML cars, but quality and climate-button retention vary, and they were not price-verified here. BeatSonic makes year-specific kits that differ for nav vs non-nav; the non-nav version sits the new radio lower (where the CD player was), which some owners dislike.</p>
+
+  <div class="callout note">
+    <p><strong>Key stereo caveats, short version:</strong> Metra 99-8163 and Scosche ITCLS01B are for <em>non-nav</em> cars. Mark Levinson needs an amp-retention interface (TYTO-01 or equivalent), not only an amp bypass. Factory climate on nav cars lives in the factory screen, so a generic double-DIN will not preserve it. Confirm what is in the dash before spending on a kit.</p>
+  </div>
+</section>
+
+<section id="conclusion">
+  <p class="kicker">Section 7</p>
+  <h2>Conclusion</h2>
+  <p>The front A/F sensors, closed-loop status, system voltage (13.71 V, which rules out the charging system), and ~880°F catalyst temperatures all look like a healthy engine that happens to have a downstream heater-circuit problem. On December 4, 2026, P0037 was erased successfully with the Innova 1403B and came back immediately, so this is a live hard fault. The idea that both downstream heaters share a feed is correct: B+ comes through the integration relay’s EFI MAIN contacts and the 10 A EFI NO.2 fuse. That is the right system to test next — see the Next step callout at the top of Diagnostics.</p>
+  <p>What is not yet proven is that the relay itself has failed, or that both sensors are dead. P0037 by itself, a pair of 0.000 V readings, and a 99.2% downstream STFT can all be explained without buying two sensors and a relay plate. Check for P0057, check the EFI NO.2 fuse, measure heater resistance (11–16 Ω at 20°C), and confirm key-on B+ at both rear heater pins. Then bench-test the integration relay if the shared feed is actually missing. Replace only what those tests condemn.</p>
+  <p>Body styling is a separate project. Use 2006–2008 (pre-facelift) lips and kits on this bumper, confirm paint from the door-jamb label (8R6 or 8U0), and treat widebody or flare work as cutting, alignment, and wheel-offset work — not a mail-order bolt-on. No genuine Rocket Bunny / Pandem XE20 sedan kit, and no Rexpeed XE20 body aero, was found.</p>
+</section>
+
+<section id="ask" data-frontend="inject">
+<h2>Ask this report</h2>
+<p>Ask a question about this page. Answers are verbatim passages from the report, found on this device. Nothing is invented.</p>
+<form id="ask-form" action="#" method="get">
+  <label for="ask-q">Question</label>
+  <div class="ask-row">
+    <input id="ask-q" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="e.g. Which fuse feeds the rear heaters?">
+    <button type="submit" id="ask-btn">Ask</button>
+  </div>
+</form>
+<div class="ask-chips" role="group" aria-label="Suggested questions">
+  <button type="button" data-ask="Which fuse feeds the rear heaters?">Which fuse feeds the rear heaters?</button>
+  <button type="button" data-ask="Cheapest B2S2 sensor?">Cheapest B2S2 sensor?</button>
+  <button type="button" data-ask="What does 99.2 STFT mean?">What does 99.2% STFT mean?</button>
+  <button type="button" data-ask="What is the paint code?">Paint code?</button>
+  <button type="button" data-ask="Mark Levinson stereo?">Mark Levinson stereo?</button>
+  <button type="button" data-ask="Torque for the O2 sensor?">O2 sensor torque?</button>
+</div>
+<div id="ask-answers" class="ask-answers" aria-live="polite" aria-atomic="true"></div>
+<details class="ask-advanced">
+  <summary>Advanced: use your own AI API</summary>
+  <p class="ask-warn" role="note">Optional. Your API key is stored only in this browser’s local storage on this device. It is never embedded in the report. No network call happens unless you save a key and ask a question.</p>
+  <form id="ask-api-form" action="#" method="post">
+    <label for="ask-api-url">API base URL</label>
+    <input id="ask-api-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+    <label for="ask-api-model">Model</label>
+    <input id="ask-api-model" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini">
+    <label for="ask-api-key">API key</label>
+    <input id="ask-api-key" type="password" autocomplete="off" spellcheck="false">
+    <div class="ask-row">
+      <button type="submit">Save on this device</button>
+      <button type="button" id="ask-api-clear">Clear saved key</button>
+    </div>
+  </form>
+</details>
+<style>
+#ask .ask-row { display: flex; gap: .45rem; flex-wrap: wrap; margin: .35rem 0 .7rem; }
+#ask .ask-row input[type="search"], #ask .ask-row input[type="url"], #ask .ask-row input[type="text"], #ask .ask-row input[type="password"] { flex: 1 1 12rem; }
+#ask #ask-q, #ask #ask-api-url, #ask #ask-api-model, #ask #ask-api-key {
+  width: 100%; font: inherit; padding: .55rem .65rem; border: 1px solid var(--rule, #8a7b62);
+  background: var(--paper-2, #f7f0e0); color: var(--ink, #1c1a16); border-radius: 2px;
+}
+#ask button {
+  font: inherit; font-size: .92rem; padding: .55rem .85rem; cursor: pointer;
+  background: var(--shop-2, #24211c); color: #f4ecdc; border: 1px solid #3d372d; border-radius: 2px;
+}
+#ask button:hover, #ask button:focus { outline: 2px solid var(--brass, #c4a574); outline-offset: 1px; }
+#ask .ask-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+#ask .ask-chips button {
+  background: var(--paper-3, #e6dcc6); color: var(--ink, #1c1a16); border: 1px solid var(--rule-soft, #c9bda3);
+  font-size: .82rem; padding: .35rem .6rem;
+}
+#ask .ask-answers { margin: .4rem 0 1rem; min-height: 1.5em; }
+#ask .ask-hit { background: var(--paper-2, #f7f0e0); border-left: 4px solid var(--brass-d, #8d6b3c); padding: .7rem .9rem; margin: .65rem 0; }
+#ask .ask-hit p { margin: .25rem 0 .5rem; }
+#ask .ask-empty { background: var(--warn-bg, #f0e0c4); padding: .7rem .9rem; }
+#ask .ask-advanced { margin: 1rem 0 0; padding: .4rem 0; }
+#ask .ask-advanced summary { cursor: pointer; font-weight: 600; }
+#ask .ask-warn { font-size: .9rem; background: var(--alert-bg, #f3dfd4); padding: .65rem .8rem; }
+#ask .ask-advanced label { display: block; margin: .55rem 0 .2rem; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
+#ask .ask-status { font-size: .86rem; color: var(--ink-soft, #3a352c); }
+@media (max-width: 620px) {
+  #ask .ask-row { flex-direction: column; }
+  #ask .ask-row button { width: 100%; }
+}
+</style>
+</section>
+<section id="sources">
+  <p class="kicker">Sources</p>
+  <h2>Sources</h2>
+  <p class="fine">Loaded or cited December 4, 2026, Pacific Time. Factory procedures are summarized, not copied in full, from publicly posted repair-manual pages.</p>
+  <h3>Diagnostics, wiring, and parts identification</h3>
+  <ul class="sources">
+    <li>Factory P0037 procedure (heater resistance 11–16 Ω at 20°C, integration relay EFI MAIN terminals, EFI NO.2 harness check, AWD connector Q4): <a href="https://www.jdmfsm.info/Auto/Japan/Lexus/IS/XE20%20IS200d%20IS220d%20IS250%20IS250C%20IS300%20IS300C%20IS350%20(2005-2013)/IS250%20Service%20Manual%20Europe%20(RM0150E)/site/d/RM000000PFA00XX.html">European RM0150E P0037 page</a>; US-style walkthrough also posted at <a href="https://lemon-manuals.la/Lexus/2006/IS%20250%20RWD%2C%20Standard/Repair%20and%20Diagnosis/Engine%20Performance/System/Engine%20Control%20System%20%284GR-FSE%29%20-%20DTC%20P0010%20-%20P0158/DTC%20P0037%3A%20Oxygen%20Sensor%20Heater%20Control%20Circuit%20Low%20%28Bank%201%20Sensor%202%29%3B%20DTC%20P0038%3A%20Oxygen%20Sensor%20Heater%20Control%20Circuit%20High%20%28Bank%201%20Sensor%202%29%3B%20DTC%20P0057%3A%20Oxygen%20Sensor%20Heater%20Control%20Circuit%20Low%20%28Bank%202%20Sensor%202%29%3B%20DTC%20P0058%3A%20Oxygen%20Sensor%20Heater%20Control%20Circuit%20High%20%28Bank%202%20Sensor%202%29%3B%20DTC%20P0141%3A%20Oxygen%20Sensor%20Heater%20Circuit%20Malfunction%20%28Bank%201%20Sensor%202%29%3B%20DTC%20P0161%3A%20Oxygen%20Sensor%20Heater%20Circuit%20Malfunction%20%28Bank%202%20Sensor%202%29/Wiring%20Diagram/">lemon-manuals P0037 wiring/inspection</a> and ClubLexus TIS thread <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/857147-trouble-shooting-tis-for-these-codes-p0037-p0038-p0057-p0058-p0141-p0161-oxyge.html">P0037–P0161</a>.</li>
+    <li>HO2 sensor torque 44 N·m / 33 ft-lbf: <a href="https://workshop-manuals.com/lexus/is_250_rwd/v6-2.5l_(4gr-fse)/engine_cooling_and_exhaust/exhaust_system/exhaust_pipe/component_information/service_and_repair/page_3096/">2007 IS 250 RWD exhaust pipe service page</a>.</li>
+    <li>Fuel-pressure specs: <a href="https://workshop-manuals.com/lexus/is_250_rwd/v6-2.5l_(4gr-fse)/powertrain_management/fuel_delivery_and_air_induction/fuel_pressure/system_information/specifications/">2007 IS 250 fuel pressure specifications</a>.</li>
+    <li>EFI NO.2 10 A, A/F 15 A, EFI 25 A: <a href="https://fuse-box.info/lexus/lexus-is250-is350-xe20-2006-2013-fuses">fuse-box.info XE20 fuse list</a>; also <a href="https://www.startmycar.com/us/lexus/is-250/info/fusebox/2007">StartMyCar 2007 IS 250 fuse box</a>.</li>
+    <li>Integration relay 82641-30250 fitment including GSE25L-AETLHA (AWD): <a href="https://www.autopartsprime.com/lexus/relay-integration/oe-8264130250">AutoPartsPrime</a>; 2007 IS 250/350 catalog: <a href="https://www.toyodiy.com/parts/p_U_2007_LEXUS_IS250%7E350_GSE20L-AETLHA_8401.3.html">Toyodiy switch/relay diagram</a>.</li>
+    <li>AWD vs RWD sensor numbers, Jeff Lange list: <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/933794-downstream-denso-sensor-for-rwd.html">ClubLexus, downstream Denso for RWD / AWD</a>.</li>
+    <li>Bank 1 = right / passenger, B1S2 connector under the carpet: <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/931755-replacing-bank-1-sensor-2-02-sensor.html">ClubLexus B1S2 replacement</a>; AWD driver-side access: <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/697758-help-bank-2-sensor-1-and-bank-2-sensor-2-a.html">ClubLexus 2007 IS 250 AWD B2S2</a>; passenger-side how-to: <a href="https://www.1aauto.com/how-to-replace-right-downstream-oxygen-sensor-bank-1-2006-2015-lexus-is250/video/71448">1A Auto, right downstream Bank 1</a>.</li>
+    <li>STFT 99.2% as unused PID: <a href="https://www.scannerdanner.com/forum/post-your-repair-questions-here/3305-toyota-sequoia-2001-4wd-short-term-fuel-trim-b1s2-and-b2s2-fixed-at-99-2.html">ScannerDanner forum, Toyota downstream STFT 99.2%</a>.</li>
+    <li>TSB search: <a href="https://www.obd-codes.com/tsb/2007/lexus/is_250/">OBD-Codes 2007 IS 250 NHTSA-derived TSB list</a> (no P0037/heater hits). Related misfire bulletin L-SB-0068-11 is about oil consumption, not heaters.</li>
+    <li>Chassis codes: GSE20 = IS 250 RWD, GSE25 = IS 250 AWD — <a href="https://importarchive.com/lexus/is/2006-2015">ImportArchive IS 2006–2015</a>.</li>
+  </ul>
+  <h3>Prices</h3>
+  <ul class="sources">
+    <li>RockAuto: <a href="https://www.rockauto.com/en/parts/denso,2344521,oxygen+(o2)+sensor,5132">Denso 234-4521 $77.79</a>; <a href="https://www.rockauto.com/en/parts/denso,2344518,oxygen+(o2)+sensor,5132">Denso 234-4518 $77.79</a>; <a href="https://www.rockauto.com/en/parts/ntk,24840,oxygen+(o2)+sensor,5132">NTK 24840 $73.99</a>; <a href="https://www.rockauto.com/en/parts/ntk,24842,oxygen+(o2)+sensor,5132">NTK 24842 $70.79</a>.</li>
+    <li>LexusPartsNow: <a href="https://www.lexuspartsnow.com/parts/lexus-sensor-oxygen~89465-30730.html">89465-30730 $136.63</a>; <a href="https://www.lexuspartsnow.com/parts/lexus-sensor-oxygen~89465-53230.html">89465-53230 $164.69</a>; <a href="https://www.lexuspartsnow.com/parts/lexus-relay-integration~82641-30250.html">82641-30250 $202.51</a>.</li>
+    <li>NTK list/sale: <a href="https://www.ngk.com/ntk-24840-oe-identical-oxygen-sensor">NTK 24840</a>; <a href="https://www.ngk.com/ntk-24842-oe-identical-oxygen-sensor">NTK 24842</a>. Denso: <a href="https://www.sparkplugs.com/denso-234-4521-oe-identical-oxygen-sensor">SparkPlugs.com 234-4521</a>; <a href="https://www.sixityauto.com/denso-234-4521-oxygen-o2-sensor-3056101476.html">Sixity 234-4521</a>.</li>
+    <li>Used relay: <a href="https://www.coollex.com/products/06-13-lexus-is250-integration-relay-82641-30250-oem-used">Coollex 82641-30250 $49.50</a>.</li>
+    <li>Permatex 77124: <a href="https://www.amazon.com/Permatex-77124-Nickel-Anti-Seize-Lubricant/dp/B0002UENJ2">Amazon $20.98</a>. PB Blaster (price not loaded): <a href="https://www.homedepot.com/p/Blaster-11-oz-PB-Penetrating-Oil-16-PB-DS/310486628">Home Depot 16-PB-DS</a>; <a href="https://www.amazon.com/dp/B000I2079E">Amazon B000I2079E</a>.</li>
+  </ul>
+  <h3>Exterior styling</h3>
+  <ul class="sources">
+    <li>Pandem / Rocket Bunny Lexus collection (RC / RC-F only; no XE20 sedan kit on the official catalog): <a href="https://www.rocketbunnypandem.com/collections/lexus">rocketbunnypandem.com/collections/lexus</a>.</li>
+    <li>Artisan Spirits official IS 350/250 GSE 2# early/mid lineup and yen pricing: <a href="https://artisanspirits.co.jp/artisanspirits/car-lineup/lexus/is/is_2-af-ssl-ars/index.html">artisanspirits.co.jp</a>; TORQEN UK side skirts: <a href="https://www.torqen.uk/brands/artisan-spirits/lexus/is/35045-artisan-spirits-side-skirts-lexus-is350-06-12.html">torqen.uk</a>.</li>
+    <li>Wald Sports Line official pre-facelift (M/C before, H17.09–H20.09) price table: <a href="https://wald.co.jp/carrange/20is_b_sp/">wald.co.jp/carrange/20is_b_sp/</a>.</li>
+    <li>Aimgain Pure VIP GT side skirts: <a href="https://pmddriven.com/products/ag-vpgt-is06-ss">pmddriven.com</a>.</li>
+    <li>Seibon official TS lip (2006–2008) and OEM-style hood: <a href="https://seiboncarbon.com/ts-style-carbon-fiber-front-lip-for-2006-2008-lexus-is250-350.html">FL0607LXIS-TS</a>; <a href="https://seiboncarbon.com/oem-style-carbon-fiber-hood-for-2006-2013-lexus-is250-350-and-2010-2012-lexus-is-c.html">HD0607LXIS-OE</a>. Seibon OEM-style rear spoiler RS0607LXIS-OE at <a href="https://www.importpartspro.com/rs0607lxisoe.html">Import Parts Pro</a>.</li>
+    <li>Duraflex / Extreme Dimensions: <a href="https://www.extremedimensions.com/products/108672-2006-2008-lexus-is-duraflex-i-spec-front-lip">I-Spec front lip 108672</a>; <a href="https://www.extremedimensions.com/products/107774-2006-2013-lexus-is-duraflex-w-1-side-skirts">W-1 skirts 107774</a>; <a href="https://www.extremedimensions.com/products/115277-2006-2010-lexus-is-duraflex-msr-30mm-fender-flare">MSR 30 mm front flares 115277</a>; Octane I-Spec 4-piece kit <a href="https://www.octanemotorsports.com/2006-2008-lexus-is-series-is250-is350-duraflex-i-spec-body-kit-4-piece-248342.html">EXD-118815</a> and <a href="https://www.octanemotorsports.com/2006-2013-lexus-is-series-is250-is350-is250c-is350c-duraflex-i-spec-side-skirts-rocker-panels-2pc-p-175248.html">I-Spec skirts</a>.</li>
+    <li>Ikon / Octane PU: <a href="https://www.octanemotorsports.com/2006-2008-lexus-is250-is350-mda-style-polyurethane-front-bumper-lip-276625.html">MDA-style lip</a>; <a href="https://www.octanemotorsports.com/2006-2008-lexus-is250-is350-jdm-pm-style-polyurethane-front-lip-side-skirts-276712.html">PM-style lip + skirts</a>.</li>
+    <li>VIS Racing Techno R full kit: <a href="https://visracing.com/products/2006-2008-lexus-is-250350-4dr-techno-r-full-kit-06lxis34dtnr-099">visracing.com</a>.</li>
+    <li>JPMCarbon F Style trunk spoiler (listed $199.95; page also showed sold out): <a href="https://www.jpmcarbon.com/products/f-style-carbon-fiber-trunk-spoiler-fits-for-2006-2013-lexus-is250-is350-isf-sedan-only-copy">jpmcarbon.com</a>.</li>
+  </ul>
+  <h3>Front clip, paint, interior, stereo</h3>
+  <ul class="sources">
+    <li>Facelift and bumper fitment: <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/846333-is250-facelift-dates.html">facelift dates</a>; <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/529629-bumper-conversion.html">bumper conversion</a>; <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/599345-06-250-front-bumper-upgrade-to-2011-f-sport.html">2011 F Sport on an ’06</a>; IS F bumper/fenders: <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/601137-does-isf-front-bumper-fit-on-is250.html">Does IS F front bumper fit on IS 250?</a>; <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/743928-do-isf-fenders-extend-out-futher-than-is350-front-fenders.html">IS F fender width</a>.</li>
+    <li>Paint: <a href="https://importarchive.com/lexus/is/2006-2015">ImportArchive 2006–2015 IS colors</a>; <a href="https://paintref.com/cgi-bin/colorpage.cgi?color=Blue&model=IS">PaintRef, blue Lexus IS</a>; <a href="https://www.automotivetouchup.com/touch-up-paint/lexus/2007/is/">AutomotiveTouchup 2007 IS</a>; 2007 Canadian spec sheet (8R6 / 8U0): Lexus Canada 2007 IS 250/350 specifications PDF; <a href="https://www.cars.com/research/lexus-is_250-2007/specs/">Cars.com 2007 IS 250 colors</a>.</li>
+    <li>Bumper kits: <a href="https://www.octanemotorsports.com/2006-2013-lexus-is250-is350-f-sport-style-polypropylene-front-bumper-conversion-273279.html">Octane Motorsports</a>; <a href="https://eternamotorworks.com/products/lexus-is-xe20-fsport-front-bumper-conversion-2006-2013">Eterna Motorworks</a>.</li>
+    <li>Interior kits and caveats: Zeta Composites kit page (not fully loaded); NVCNX Amazon listings above; <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/453341-carbon-fiber-overlay.html">carbon overlay fitment complaints</a>; <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/573790-interior-differences-help-06-08-and-09-up.html">06–08 vs 09+ interior pieces</a>.</li>
+    <li>Stereo: Metra 99-8163 official fitment <a href="https://www.metraonline.com/product/99-8163">metraonline.com/product/99-8163</a>; prices at AVLeaderz and MCOR; Scosche ITCLS01B at Crutchfield (no longer available); ClubLexus dash-kit overview <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/913557-approx-2006-to-2013-lexus-is-dash-replacement-options.html">2006–2013 dash replacement options</a> and <a href="https://www.clublexus.com/forums/is-2nd-gen-2006-2013/889622-scosche-itcls01b-installed.html">ITCLS01B on a 2007 IS 250 AWD</a>; TYTO-01 at Freeman’s; AX-AB-LX2 at Audio Jam; GROM VLite VT2 and LEX5VL2 as linked above.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>IS250 P0037 Diagnostic Report · compiled December 4, 2026, Pacific Time, from public web sources. No street address or personal information is included. Part numbers and prices are as loaded or are explicitly marked unverified. This document is for planning tests and shopping; it is not a substitute for the official repair manual or a professional diagnosis.</p>
+</footer>
+</div>
+<script type="application/json" id="price-cache">
+{
+  "asOf": "2026-12-04",
+  "items": [
+    {
+      "part": "NTK 24840 / Denso 234-4521 / OEM 89465-30730",
+      "source": "RockAuto / LexusPartsNow",
+      "price": "73.99",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "NTK 24842 / Denso 234-4518 / OEM 89465-53230",
+      "source": "RockAuto / LexusPartsNow",
+      "price": "70.79",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "82641-30250",
+      "source": "LexusPartsNow / Coollex",
+      "price": "202.51",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "EFI NO.2 10A",
+      "source": "parts store",
+      "price": "",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "multimeter",
+      "source": "already owned",
+      "price": "",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "PB Blaster 16-PB",
+      "source": "Home Depot / Amazon",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "Permatex 77124",
+      "source": "Amazon",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "O2 sensor socket 22mm",
+      "source": "parts store",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "Octane F-Sport style PP bumper 273279",
+      "source": "Octane Motorsports",
+      "price": "776.98",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "Eterna ISF-look bumper ER-BP276-F-1",
+      "source": "Eterna Motorworks",
+      "price": "689.99",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "eBay aftermarket bumper kits",
+      "source": "eBay",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "used OEM 2009-2013 bumpers",
+      "source": "Car-Part / eBay",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "FL0607LXIS-TS",
+      "source": "Seibon official",
+      "price": "440.00",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "RS0607LXIS-OE",
+      "source": "Import Parts Pro",
+      "price": "369.60",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "HD0607LXIS-OE",
+      "source": "Seibon official",
+      "price": "1300.00",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "EXD-118815",
+      "source": "Octane Motorsports",
+      "price": "552.50",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "108672",
+      "source": "Extreme Dimensions",
+      "price": "169.30",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "107774",
+      "source": "Extreme Dimensions",
+      "price": "373.27",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "115277",
+      "source": "Extreme Dimensions",
+      "price": "277.40",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "IKN-BLF-LXIS06F",
+      "source": "Octane Motorsports",
+      "price": "123.53",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "IKN-CB-A013190",
+      "source": "Octane Motorsports",
+      "price": "271.31",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "06LXIS34DTNR-099",
+      "source": "VIS Racing",
+      "price": "1074.00",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "Artisan Spirits 3P GSE2# early",
+      "source": "Artisan Spirits official",
+      "price": "",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "Wald Sports Line 3P pre-MC",
+      "source": "Wald official",
+      "price": "",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "Zeta Composites carbon interior kit 2006-2013",
+      "source": "Zeta Composites",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "NVCNX B0DG4LL99L",
+      "source": "Amazon",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "vinyl wrap / hydro-dip",
+      "source": "local shop",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "used OEM console / armrest",
+      "source": "Car-Part / eBay",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "custom blue upholstery",
+      "source": "custom shop",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "Metra 99-8163",
+      "source": "AVLeaderz",
+      "price": "464.95",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "Scosche ITCLS01B",
+      "source": "Crutchfield",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "TYTO-01",
+      "source": "Freeman",
+      "price": "129.95",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "AX-AB-LX2",
+      "source": "Audio Jam",
+      "price": "18.00",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "SWC / antenna (in 99-8163)",
+      "source": "included",
+      "price": "",
+      "date": "2026-12-04"
+    },
+    {
+      "part": "aftermarket double-DIN radio",
+      "source": "various",
+      "price": "not-loaded",
+      "date": "2026-12-04"
+    }
+  ]
+}
+</script>
+<script id="nav-layer">
+(function(){
+  var STORE="is250-report-tab";
+  var html=document.documentElement;
+  var ALIAS={"parts":"parts-pricing","parts-pricing":"parts","exterior":"exterior-styling","exterior-styling":"exterior"};
+  function $(id){ return document.getElementById(id); }
+  function reduce(){ return window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function lsGet(){ try{ return localStorage.getItem(STORE); }catch(e){ return null; } }
+  function lsSet(v){ try{ localStorage.setItem(STORE,v); }catch(e){} }
+  function findSection(id){
+    if(!id) return null;
+    if(id==="all") return "all";
+    var el=$(id);
+    if(el&&el.tagName==="SECTION") return el.id;
+    if(el){ var p=el.closest&&el.closest("section"); if(p) return p.id; }
+    var alt=ALIAS[id];
+    if(alt){ el=$(alt); if(el&&el.tagName==="SECTION") return el.id; }
+    return null;
+  }
+  function markNav(viewAll, activeId){
+    var links=document.querySelectorAll("nav.toc a");
+    for(var i=0;i<links.length;i++){
+      var hid=(links[i].getAttribute("href")||"").replace(/^#/,"");
+      var on=viewAll? hid==="all" : (hid===activeId || findSection(hid)===activeId && hid!=="all");
+      links[i].classList.toggle("is-current",!!on);
+      if(on) links[i].setAttribute("aria-current","page");
+      else links[i].removeAttribute("aria-current");
+    }
+  }
+  function show(id, opts){
+    opts=opts||{};
+    var viewAll=(id==="all"||!id);
+    var sec=viewAll?null:findSection(id);
+    if(!viewAll&&!sec){ viewAll=true; }
+    var activeId=viewAll?"all":sec;
+    html.classList.toggle("view-all",viewAll);
+    var sections=document.querySelectorAll("main > section");
+    for(var i=0;i<sections.length;i++){
+      var s=sections[i];
+      var on=viewAll || s.id===activeId || s.id==="sources";
+      s.classList.toggle("is-active",on);
+    }
+    markNav(viewAll, activeId);
+    lsSet(activeId);
+    if(!opts.silent){
+      var hash="#"+((id&&$(id)&&!viewAll)?id:activeId);
+      if(location.hash!==hash){
+        if(opts.replace) history.replaceState(null,"",hash);
+        else history.pushState(null,"",hash);
+      }
+    }
+    if(!opts.noscroll && !viewAll){
+      var target=$(id)||$(activeId);
+      if(target) target.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"});
+    }
+    return activeId;
+  }
+  function boot(){
+    html.classList.add("js-tabs");
+    var nav=document.querySelector("nav.toc");
+    if(nav) nav.addEventListener("click",function(e){
+      var a=e.target.closest&&e.target.closest("a");
+      if(!a) return;
+      var href=a.getAttribute("href")||"";
+      if(href.charAt(0)!=="#") return;
+      e.preventDefault();
+      show(href.slice(1));
+    });
+    window.addEventListener("hashchange",function(){
+      var id=(location.hash||"").replace(/^#/,"");
+      show(id||"all",{silent:true});
+    });
+    window.ReportNav={show:function(id){ return show(id); }};
+    var initial=(location.hash||"").replace(/^#/,"")||lsGet()||"diagnostics";
+    if(initial!=="all"&&!findSection(initial)) initial="diagnostics";
+    if(!findSection(initial)&&initial!=="all") initial="all";
+    show(initial,{silent:true,noscroll:true,replace:true});
+    html.classList.add("nav-ready");
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
+  else boot();
+})();
+</script>
+<script id="ask-layer">
+/*ask.js*/(function(root){"use strict";var K1=1.5,B=0.75,MIN_SCORE=3.2,TOP_N=3,TOP_API=6;var LU="is250-ask-url",LM="is250-ask-model",LK="is250-ask-key";var SW={};"a an the of for to in on is are was be this that with and or what which does do how where when who i me my about from at as by not no if than then so it its into vs".split(" ").forEach(function(w){SW[w]=1;});var SY=[["relay","integration","82641","8264130250"],["fuse","efi","no2"],["heater","heaters","ho2s","ho2","p0037","p0057"],["b1s2","bank1","right","passenger"],["b2s2","bank2","left","driver"],["price","cost","cheapest","best","pricing"],["antiseize","anti"],["blaster","pb","penetrating"],["torque"],["paint","color","colour","8r6","08r6","8u0","08u0","blue"],["stereo","head","unit","radio","levinson","mark","carplay"],["bumper","front","clip","isf"],["kit","flares","flare","lip","diffuser","skirts","skirt","widebody"],["erase","erased","cleared","returned","rescan"]];var YM={};SY.forEach(function(g){g.forEach(function(t){YM[t]=g;});});var index={chunks:[],avgdl:0,df:{},N:0};function dc(s){return String(s).replace(/&nbsp;/g," ").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,'"').replace(/&#39;|'/g,"'").replace(/&middot;|&#183;|&#xB7;/gi,"·").replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(+n);}).replace(/&#x([0-9a-f]+);/gi,function(_,n){return String.fromCharCode(parseInt(n,16));});}function tidy(s){return dc(s).replace(/\s+/g," ").trim();}function nz(s){s=dc(s).toLowerCase();s=s.replace(/n\u00b7m|n·m/g," nm ");s=s.replace(/anti[-\s]?seize/g," antiseize ");s=s.replace(/efi\s*no\.?\s*2/g," efi no2 ");s=s.replace(/no\.?\s*2/g," no2 ");s=s.replace(/bank\s*1/g," bank1 ");s=s.replace(/bank\s*2/g," bank2 ");s=s.replace(/b1\s*s2/g," b1s2 ");s=s.replace(/b2\s*s2/g," b2s2 ");s=s.replace(/is\s*f\b/g," isf ");s=s.replace(/(\d)[-–](\d)/g,"$1$2");return s;}function tk(s){s=nz(s);var out=[],m,re=/[a-z0-9]+(?:\.[0-9]+)?/g;while((m=re.exec(s)))out.push(m[0]);return out;}function ex(tokens){var seen={},out=[];function add(t){if(t&&!seen[t]){seen[t]=1;out.push(t);}}tokens.forEach(function(t){add(t);if(YM[t])YM[t].forEach(add);});return out;}function ac(chunks,sectionId,heading,text){text=tidy(text);if(!text||text.length<20)return;var tokens=tk((heading?heading+" ":"")+text);if(!tokens.length)return;chunks.push({sectionId:sectionId||"",heading:tidy(heading||""),text:text,tokens:tokens,tf:null,len:tokens.length});}function bi(chunks){var df={},i,t,seen,c,avg=0;for(i=0;i<chunks.length;i++){c=chunks[i];var tf={};seen={};c.tokens.forEach(function(tok){tf[tok]=(tf[tok]||0)+1;if(!seen[tok]){seen[tok]=1;df[tok]=(df[tok]||0)+1;}});c.tf=tf;avg+=c.len;}return{chunks:chunks,avgdl:chunks.length?avg /chunks.length:0,df:df,N:chunks.length};}function attr(attrs,name){var m=new RegExp("\\b"+name+"\\s*=\\s*[\"']([^\"']+)[\"']","i").exec(attrs||"");return m?m[1]:"";}function indexHtml(html){html=String(html).replace(/<!--[\s\S]*?-->/g,"").replace(/<script\b[\s\S]*?<\/script>/gi,"").replace(/<style\b[\s\S]*?<\/style>/gi,"").replace(/<nav\b[\s\S]*?<\/nav>/gi,"");var chunks=[],stack=[],lh="";var skip=0,inTable=0,hd=[],rc=null,cell=null;var cap=null,buf="";var VOID={br:1,hr:1,img:1,input:1,meta:1,link:1,wbr:1};var CAP={p:1,li:1,dt:1,dd:1,blockquote:1,figcaption:1,h1:1,h2:1,h3:1,h4:1,h5:1,h6:1};var re=/<\/?([a-zA-Z][a-zA-Z0-9]*)\b([^>]*?)(\/?)>|([^<]+)/g,m;function sid(){for(var i=stack.length-1;i>=0;i--)if(stack[i])return stack[i];return "";}function flush(){if(!cap)return;var t=buf,tag=cap,id=sid();cap=null;buf="";if(skip||!id)return;if(/^h[1-6]$/.test(tag)){lh=tidy(t);return;}ac(chunks,id,lh,t);}while((m=re.exec(html))){if(m[4]!=null){if(skip)continue;if(cell)cell.text+=m[4];else if(cap)buf+=m[4];continue;}var tag=m[1].toLowerCase();var attrs=m[2]||"";var closing=m[0].charAt(1)==="/";var self=!closing&&(m[3]==="/"||VOID[tag]);if(closing){if(tag==="section"){if(skip)skip--;else stack.pop();}else if(!skip&&tag==="table"){inTable=0;hd=[];}else if(!skip&&tag==="tr"){if(rc&&rc.length){var bits=[],ot=true,i,ct,lab;for(i=0;i<rc.length;i++){ct=tidy(rc[i].text);if(!ct)continue;if(!rc[i].th)ot=false;lab=rc[i].label||hd[i]||"";bits.push(lab?lab+": "+ct:ct);}if(bits.length&&!ot)ac(chunks,sid(),lh,bits.join(" · "));else if(ot&&bits.length)hd=rc.map(function(c){return tidy(c.text);});}rc=null;cell=null;}else if(!skip&&(tag==="td"||tag==="th")){if(cell&&rc)rc.push(cell);cell=null;}else if(!skip&&cap===tag)flush();continue;}if(self){if(!skip&&tag==="br"){if(cell)cell.text+=" ";else if(cap)buf+=" ";}continue;}if(tag==="section"){var nid=attr(attrs,"id");if(skip){skip++;continue;}if(nid==="ask"){skip=1;continue;}stack.push(nid||(stack.length?stack[stack.length-1]:""));continue;}if(skip)continue;if(tag==="table"){inTable++;hd=[];continue;}if(tag==="tr"){rc=[];cell=null;continue;}if(tag==="td"||tag==="th"){cell={text:"",th:tag==="th",label:tidy(attr(attrs,"data-label"))};continue;}if(CAP[tag]&&!inTable&&!cell){flush();cap=tag;buf="";}}flush();index=bi(chunks);return index;}function indexRoot(root){var doc=(root&&root.documentElement)?root:(typeof document!=="undefined"?document:null);return doc?indexHtml(doc.documentElement.outerHTML):index;}function idf(term){var n=index.N,d=index.df[term]||0;return Math.log((n-d+0.5)/(d+0.5)+1);}function sc(c,terms,orig){var score=0,dl=c.len,avg=index.avgdl||1,i,t,tf;for(i=0;i<terms.length;i++){t=terms[i];tf=c.tf[t]||0;if(!tf)continue;score+=(orig&&orig[t]?1.45:1)*idf(t)*(tf*(K1+1))/(tf+K1*(1-B+B*(dl /avg)));}return score;}function search(query,limit){limit=limit||TOP_N;var raw=tk(query),q=ex(raw),orig={},i;raw.forEach(function(t){if(!SW[t]&&t.length>1)orig[t]=1;});var mq=q.filter(function(t){return!SW[t]&&t.length>1;});if(!mq.length||!index.N)return{query:query,hits:[],covered:false};var scored=index.chunks.map(function(c){return{score:sc(c,mq,orig),sectionId:c.sectionId,heading:c.heading,text:c.text};});scored.sort(function(a,b){return b.score-a.score;});var hits=[],seen={};for(i=0;i<scored.length;i++){var h=scored[i];if(h.score<MIN_SCORE)break;var key=h.text.slice(0,180);if(seen[key])continue;seen[key]=1;hits.push(h);if(hits.length>=limit)break;}return{query:query,hits:hits,covered:!!(hits.length&&hits[0].score>=MIN_SCORE)};}function answerOffline(query){var r=search(query,TOP_N);if(!r.covered)return{covered:false,message:"Not covered in this report.",hits:[]};return{covered:true,message:"",hits:r.hits};}function lsGet(k){try{return(root.localStorage&&root.localStorage.getItem(k))||"";}catch(e){return "";}}function lsSet(k,v){try{if(!root.localStorage)return false;if(!v)root.localStorage.removeItem(k);else root.localStorage.setItem(k,v);return true;}catch(e){return false;}}function gcfg(){return{url:lsGet(LU).trim(),model:lsGet(LM).trim(),key:lsGet(LK).trim()};}function ep(base){var u=(base||"").replace(/\/+$/,"");if(/\/chat\/completions$/i.test(u))return u;if(/\/v1$/i.test(u))return u+"/chat/completions";return u+"/v1/chat/completions";}function goToSection(id,ev){if(ev)ev.preventDefault();if(!id)return;if(root.ReportNav&&typeof root.ReportNav.show==="function")root.ReportNav.show(id);if(typeof location!=="undefined")location.hash=id;}function esc(s){return String(s).replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/\x22/g,""");}function ro(box,result,prefix){if(!result.covered){box.innerHTML='<p class="ask-empty">'+esc(result.message||"Not covered in this report.")+"</p>";return;}var html=prefix?'<p class="ask-status">'+esc(prefix)+"</p>":"";result.hits.forEach(function(h){var label=h.heading?esc(h.heading):esc(h.sectionId||"Section");html+='<article class="ask-hit"><p><strong>'+label+"</strong></p><blockquote>"+esc(h.text)+"</blockquote>";if(h.sectionId){html+='<p><a class="ask-goto" data-section="'+esc(h.sectionId)+'" href="#'+encodeURIComponent(h.sectionId)+'">Go to section</a></p>';}html+="</article>";});box.innerHTML=html;}function oa(query,passages){var c=gcfg();if(!c.url||!c.key||typeof fetch!=="function")return Promise.reject(new Error("offline"));var grounded=passages.map(function(h,i){return(i+1)+". [section:"+(h.sectionId||"?")+"] "+(h.heading?h.heading+" — ":"")+h.text;}).join("\n");var body=JSON.stringify({model:c.model||"gpt-4o-mini",temperature:0,messages:[{role:"system",content:"Answer only from the numbered passages. If they are not enough, say: Not covered in this report. Do not invent facts. Cite the section id of each passage you use."},{role:"user",content:"Passages:\n"+grounded+"\n\nQuestion: "+query}]});var ctrl=typeof AbortController!=="undefined"?new AbortController():null;var timer=setTimeout(function(){if(ctrl)ctrl.abort();},15000);return fetch(ep(c.url),{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+c.key},body:body,signal:ctrl?ctrl.signal:undefined}).then(function(res){clearTimeout(timer);if(!res.ok)throw new Error("http "+res.status);return res.json();}).then(function(data){var txt=data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;if(!txt)throw new Error("empty");return txt;}).catch(function(err){clearTimeout(timer);throw err;});}function $(id){return document.getElementById(id);}function ui(){if(typeof document==="undefined")return;var form=$("ask-form"),input=$("ask-q"),box=$("ask-answers");var chips=document.querySelector("#ask .ask-chips, .ask-chips");if(!form||!input||!box)return;function run(q){q=tidy(q||input.value);if(!q)return;input.value=q;var offline=answerOffline(q),c=gcfg(),wide=search(q,TOP_API);if(c.url&&c.key&&wide.hits.length){box.innerHTML='<p class="ask-status">Looking up a grounded answer…</p>';oa(q,wide.hits).then(function(txt){ro(box,offline,"Quoted passages from this report:");box.insertAdjacentHTML("afterbegin",'<article class="ask-hit"><p><strong>API answer</strong></p><blockquote>'+esc(txt)+"</blockquote></article>");}).catch(function(){ro(box,offline);});}else ro(box,offline);}form.addEventListener("submit",function(ev){ev.preventDefault();run(input.value);});if(chips)chips.addEventListener("click",function(ev){var btn=ev.target.closest&&ev.target.closest("[data-ask]");if(btn){ev.preventDefault();run(btn.getAttribute("data-ask"));}});box.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a.ask-goto");if(a)goToSection(a.getAttribute("data-section"),ev);});var apiForm=$("ask-api-form"),urlEl=$("ask-api-url"),modelEl=$("ask-api-model"),keyEl=$("ask-api-key");if(apiForm){if(urlEl)urlEl.value=lsGet(LU);if(modelEl)modelEl.value=lsGet(LM);if(keyEl&&lsGet(LK))keyEl.placeholder="Key saved on this device";apiForm.addEventListener("submit",function(ev){ev.preventDefault();lsSet(LU,urlEl?urlEl.value.trim():"");lsSet(LM,modelEl?modelEl.value.trim():"");if(keyEl&&keyEl.value.trim())lsSet(LK,keyEl.value.trim());if(keyEl){keyEl.value="";keyEl.placeholder="Key saved on this device";}});var clr=$("ask-api-clear");if(clr)clr.addEventListener("click",function(){lsSet(LU,"");lsSet(LM,"");lsSet(LK,"");if(urlEl)urlEl.value="";if(modelEl)modelEl.value="";if(keyEl){keyEl.value="";keyEl.placeholder="";}});}}function boot(){if(typeof document!=="undefined")indexRoot(document);ui();}var api={boot:boot,indexHtml:indexHtml,indexRoot:indexRoot,search:search,answerOffline:answerOffline,goToSection:goToSection,getIndex:function(){return index;}};if(typeof module==="object"&&module.exports)module.exports=api;if(root)root.AskReport=api;if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();}})(typeof window!=="undefined"?window:(typeof global!=="undefined"?global:this));
+</script>
+</body>
+</html>
